@@ -1,0 +1,35 @@
+rules_version = '2';
+// Study Vault — Firestore security rules
+// Firebase console → Firestore Database → Rules → ye poora paste karo → Publish
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function me() { return request.auth.token.email.lower(); }
+    function isSuper() { return signedIn() && me() == 'hemant.ktp8@gmail.com'; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(me())); }
+
+    // GitHub token — super user + admins read (needed for upload), only super user writes
+    match /settings/github {
+      allow read: if isSuper() || isAdmin();
+      allow write: if isSuper();
+    }
+
+    // Admin list — only super user manages; an admin can check their own entry
+    match /admins/{email} {
+      allow read: if isSuper() || (signedIn() && email == me());
+      allow write: if isSuper();
+    }
+
+    // Notifications — admins create (as themselves, unread), only super user reads/updates/deletes
+    match /notifications/{id} {
+      allow create: if (isSuper() || isAdmin())
+                    && request.resource.data.by == me()
+                    && request.resource.data.read == false;
+      allow read, update, delete: if isSuper();
+    }
+
+    // everything else locked
+    match /{document=**} { allow read, write: if false; }
+  }
+}
