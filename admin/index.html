@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — Study Vault</title>
+  <meta name="theme-color" content="#05060f" />
+  <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+  <link rel="icon" href="../assets/img/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <header class="nav">
+    <a href="../" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="../assets/img/logo.svg" alt="" width="28" height="28" />
+      </span>
+      <span class="brand-text"><span data-site="siteTitle">Study Vault</span> <span class="admin-tag mono">admin</span></span>
+    </a>
+    <nav class="nav-links" id="nav-dash" hidden>
+      <a href="../" target="_blank" rel="noopener">View site ↗</a>
+      <button type="button" class="link-btn" id="btn-settings">Settings</button>
+      <button type="button" class="link-btn" id="btn-logout">Logout</button>
+    </nav>
+  </header>
+
+  <main class="admin-main">
+
+    <!-- ============ LOADING ============ -->
+    <section id="view-loading" class="auth-wrap">
+      <p class="mono muted">booting…</p>
+    </section>
+
+    <!-- ============ LOGIN ============ -->
+    <section id="view-login" class="auth-wrap" hidden>
+      <form class="auth-card" id="form-login" autocomplete="on">
+        <p class="mono label">// restricted area</p>
+        <h1>Admin login</h1>
+        <p class="muted small">Only the site owner can upload or change files.</p>
+        <label class="field">
+          <span class="mono">Password</span>
+          <input type="password" id="login-pw" autocomplete="current-password" required autofocus />
+        </label>
+        <p class="form-msg" id="login-msg" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit" id="login-btn">Unlock dashboard</button>
+        <button type="button" class="link-btn small center" id="goto-setup">Forgot password / token expired? Run setup again</button>
+      </form>
+    </section>
+
+    <!-- ============ SETUP ============ -->
+    <section id="view-setup" class="auth-wrap" hidden>
+      <form class="auth-card wide" id="form-setup" autocomplete="off">
+        <p class="mono label">// first-time setup</p>
+        <h1>Connect GitHub</h1>
+        <p class="muted small" id="setup-note">
+          This links the dashboard to your GitHub repo. You need a <strong>fine-grained token</strong> with
+          <strong>Contents: Read and write</strong> access to this repo only. Your token is encrypted with your password
+          before it is saved — nobody can use it without the password.
+        </p>
+        <div class="field-row">
+          <label class="field">
+            <span class="mono">GitHub username</span>
+            <input id="setup-owner" required spellcheck="false" autocapitalize="off" />
+          </label>
+          <label class="field">
+            <span class="mono">Repository name</span>
+            <input id="setup-repo" required spellcheck="false" autocapitalize="off" />
+          </label>
+        </div>
+        <label class="field">
+          <span class="mono">GitHub token</span>
+          <input type="password" id="setup-token" required spellcheck="false" placeholder="github_pat_…" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="mono">New admin password</span>
+            <input type="password" id="setup-pw" required minlength="10" autocomplete="new-password" />
+          </label>
+          <label class="field">
+            <span class="mono">Confirm password</span>
+            <input type="password" id="setup-pw2" required minlength="10" autocomplete="new-password" />
+          </label>
+        </div>
+        <p class="muted small">Use at least 10 characters — mix words, numbers and symbols. Don't reuse your GitHub password.</p>
+        <p class="form-msg" id="setup-msg" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit" id="setup-btn">Save &amp; continue</button>
+        <button type="button" class="link-btn small center" id="goto-login" hidden>← Back to login</button>
+      </form>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section id="view-dash" hidden>
+      <div class="dash-head">
+        <div>
+          <p class="mono label">// control panel</p>
+          <h1 class="dash-title">Dashboard</h1>
+          <p class="muted small mono" id="repo-line"></p>
+        </div>
+        <dl class="stats stats-tight dash-stats">
+          <div class="stat"><dt class="mono">Subjects</dt><dd id="d-subjects">0</dd></div>
+          <div class="stat"><dt class="mono">Files</dt><dd id="d-files">0</dd></div>
+          <div class="stat"><dt class="mono">Featured</dt><dd id="d-feat">0</dd></div>
+        </dl>
+      </div>
+
+      <div class="dash-grid">
+        <!-- UPLOAD -->
+        <section class="panel" id="panel-upload">
+          <h2 class="panel-title"><span class="mono">01</span> Upload files</h2>
+
+          <div class="field">
+            <span class="mono">Semester</span>
+            <div class="seg" id="up-sem" role="radiogroup" aria-label="Semester"></div>
+          </div>
+
+          <label class="field" id="subject-field">
+            <span class="mono">Subject</span>
+            <input id="up-subject" list="subject-options" placeholder="Pick an existing subject or type a new one" autocomplete="off" />
+            <datalist id="subject-options"></datalist>
+          </label>
+
+          <div class="field">
+            <span class="mono">Type</span>
+            <div class="seg seg-wrap" id="up-type" role="radiogroup" aria-label="Type">
+              <button type="button" class="seg-btn is-active" data-v="notes" role="radio" aria-checked="true">Notes</button>
+              <button type="button" class="seg-btn" data-v="pyq" role="radio" aria-checked="false">PYQs</button>
+              <button type="button" class="seg-btn" data-v="practical" role="radio" aria-checked="false">Practicals</button>
+              <button type="button" class="seg-btn" data-v="assignment" role="radio" aria-checked="false">Assignments</button>
+              <button type="button" class="seg-btn" data-v="syllabus" role="radio" aria-checked="false">Syllabus</button>
+            </div>
+          </div>
+
+          <label class="check" id="feat-field">
+            <input type="checkbox" id="up-featured" />
+            <span>Mark as <strong>⭐ Featured</strong> (shows on homepage)</span>
+          </label>
+
+          <label class="drop" id="drop">
+            <input type="file" id="up-files" multiple />
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5" /><path d="M5 20h14" /></svg>
+            <strong>Tap to choose files</strong>
+            <span class="muted small">or drag &amp; drop here · PDF recommended · max 95 MB each</span>
+          </label>
+
+          <ul class="queue" id="queue"></ul>
+
+          <button class="btn btn-primary btn-block" id="btn-upload" disabled>Upload</button>
+          <p class="muted small center">After upload, changes go live on the site in about 1–2 minutes.</p>
+        </section>
+
+        <!-- MANAGE -->
+        <section class="panel" id="panel-manage">
+          <div class="panel-title-row">
+            <h2 class="panel-title"><span class="mono">02</span> Manage files</h2>
+            <button type="button" class="icon-btn" id="btn-refresh" title="Refresh" aria-label="Refresh">
+              <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
+            </button>
+          </div>
+          <div class="seg" id="mg-sem" role="tablist" aria-label="Semester"></div>
+          <label class="search mini">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input id="mg-q" type="search" placeholder="Filter files…" autocomplete="off" />
+          </label>
+          <div id="manage-list" class="manage-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- SETTINGS DIALOG -->
+  <div class="modal" id="modal-settings" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <h2 id="settings-title">Change password</h2>
+      <form id="form-pw">
+        <label class="field"><span class="mono">New password</span><input type="password" id="new-pw" minlength="10" required autocomplete="new-password" /></label>
+        <label class="field"><span class="mono">Confirm</span><input type="password" id="new-pw2" minlength="10" required autocomplete="new-password" /></label>
+        <p class="form-msg" id="pw-msg" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="pw-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="pw-save">Save</button>
+        </div>
+      </form>
+      <hr class="sep-line" />
+      <p class="muted small">Token expired? Log out and use <em>“Run setup again”</em> on the login screen with a new token.</p>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

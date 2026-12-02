@@ -1,0 +1,15 @@
+{
+  "name": "Study Vault — MDU B.Tech CSE (AI & ML) Notes & PYQs",
+  "short_name": "Study Vault",
+  "description": "Notes, PYQs, exam guides and lab files — for everyone who starts studying the night before the exam.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05060f",
+  "theme_color": "#05060f",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

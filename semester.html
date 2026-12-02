@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semester Notes &amp; PYQs — MDU B.Tech CSE (AI &amp; ML) | Study Vault</title>
+  <meta name="description" content="Free notes, PYQs (previous year question papers), complete exam guides, practical lab files and syllabus for MDU Rohtak B.Tech CSE (AI &amp; ML) — Semester 1, 3, 4 &amp; 5. Made by a DPG ITM Gurugram student. For everyone who starts studying the night before the exam." />
+  <meta name="keywords" content="MDU Rohtak, B.Tech CSE AI ML, AIML notes, MDU PYQ, previous year question papers, DPG ITM Gurugram, exam guide, practical file, lab file, syllabus, semester 3, semester 4, semester 5" />
+  <meta name="author" content="Hemant" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://hcjaat.github.io/study-vault/semester.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Study Vault" />
+  <meta property="og:title" content="Semester Notes &amp; PYQs — MDU B.Tech CSE (AI &amp; ML) | Study Vault" />
+  <meta property="og:description" content="Free notes, PYQs (previous year question papers), complete exam guides, practical lab files and syllabus for MDU Rohtak B.Tech CSE (AI &amp; ML) — Semester 1, 3, 4 &amp; 5. Made by a DPG ITM Gurugram student. For everyone who starts studying the night before the exam." />
+  <meta property="og:url" content="https://hcjaat.github.io/study-vault/semester.html" />
+  <meta property="og:image" content="https://hcjaat.github.io/study-vault/assets/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Study Vault — Notes, PYQs &amp; Lab Files for MDU B.Tech CSE (AI &amp; ML)" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Semester Notes &amp; PYQs — MDU B.Tech CSE (AI &amp; ML) | Study Vault" />
+  <meta name="twitter:description" content="Free notes, PYQs (previous year question papers), complete exam guides, practical lab files and syllabus for MDU Rohtak B.Tech CSE (AI &amp; ML) — Semester 1, 3, 4 &amp; 5. Made by a DPG ITM Gurugram student. For everyone who starts studying the night before the exam." />
+  <meta name="twitter:image" content="https://hcjaat.github.io/study-vault/assets/img/og-image.jpg" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#05060f" />
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <header class="nav">
+    <a href="./" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="assets/img/logo.svg" alt="" width="28" height="28" />
+      </span>
+      <span class="brand-text" data-site="siteTitle">Study Vault</span>
+    </a>
+    <nav class="nav-links">
+      <a href="./#semesters">Semesters</a>
+      <a href="./#recent">Recent</a>
+      <a data-tg class="nav-tg">Report error</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="sem-hero">
+      <a href="./#semesters" class="back mono">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+        all semesters
+      </a>
+
+      <div class="sem-hero-row">
+        <div>
+          <p class="mono label" data-site="course">B.Tech CSE (AI &amp; ML)</p>
+          <h1 class="sem-title">Semester <span class="glow-text" id="sem-num">--</span></h1>
+        </div>
+        <nav class="sem-switch" id="sem-switch" aria-label="Switch semester"></nav>
+      </div>
+
+      <div class="syllabus-row" id="syllabus-row" hidden></div>
+
+      <dl class="stats stats-tight">
+        <div class="stat"><dt class="mono">Subjects</dt><dd id="s-subjects">0</dd></div>
+        <div class="stat"><dt class="mono">Notes</dt><dd id="s-notes">0</dd></div>
+        <div class="stat"><dt class="mono">PYQs</dt><dd id="s-pyq">0</dd></div>
+        <div class="stat"><dt class="mono">Practicals</dt><dd id="s-practical">0</dd></div>
+        <div class="stat"><dt class="mono">Assignments</dt><dd id="s-assignment">0</dd></div>
+      </dl>
+    </section>
+
+    <!-- toolbar -->
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input id="q" type="search" placeholder="Search… e.g. unit 3, 2023, DBMS" autocomplete="off" />
+      </label>
+      <button type="button" class="btn btn-panic btn-panic-sm" data-panic><span aria-hidden="true">🚨</span> Panic</button>
+      <div class="tabs" role="tablist" aria-label="Filter by type">
+        <button class="tab is-active" data-type="all" role="tab" aria-selected="true">All</button>
+      </div>
+    </div>
+
+    <div class="subject-jump" id="subject-jump"></div>
+
+    <section class="subjects" id="subjects" aria-live="polite">
+      <p class="loading mono">loading files…</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="credits">
+      <p class="credits-main">
+        Made by <strong data-site="studentName">Hemant</strong> with <span class="heart" aria-label="love">❤️</span>
+      </p>
+      <p class="credits-crew">
+        with the help of my nanne-munne friends
+        <span class="crew" id="crew"></span>
+      </p>
+    </div>
+    <p class="mono footer-meta">
+      <span data-site="siteTitle">Study Vault</span> ·
+      <span id="updated-at">last updated —</span> ·
+      <a data-tg class="inline-link">report an error</a>
+    </p>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/semester.js"></script>
+</body>
+</html>

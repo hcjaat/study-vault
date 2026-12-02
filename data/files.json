@@ -1,0 +1,526 @@
+{
+  "updated": "2026-12-02T09:00:00Z",
+  "semesters": {
+    "1": {
+      "syllabus": [
+        {
+          "name": "Basic Electrical Engineering Syllabus.pdf",
+          "path": "files/sem-1/syllabus/Basic Electrical Engineering Syllabus.pdf",
+          "size": 259860,
+          "added": "2026-11-28T05:00:00Z"
+        }
+      ],
+      "subjects": {
+        "Basic Electrical Engineering": {
+          "notes": [],
+          "pyq": [
+            {
+              "name": "BEE PYQ - Dec 2018.pdf",
+              "path": "files/sem-1/Basic Electrical Engineering/pyq/BEE PYQ - Dec 2018.pdf",
+              "size": 57287,
+              "added": "2026-11-28T05:00:00Z"
+            },
+            {
+              "name": "BEE PYQ - May 2019.pdf",
+              "path": "files/sem-1/Basic Electrical Engineering/pyq/BEE PYQ - May 2019.pdf",
+              "size": 55790,
+              "added": "2026-11-28T05:00:00Z"
+            },
+            {
+              "name": "BEE PYQ - Apr 2021.pdf",
+              "path": "files/sem-1/Basic Electrical Engineering/pyq/BEE PYQ - Apr 2021.pdf",
+              "size": 79161,
+              "added": "2026-11-28T05:00:00Z"
+            },
+            {
+              "name": "BEE PYQ - Feb 2022.pdf",
+              "path": "files/sem-1/Basic Electrical Engineering/pyq/BEE PYQ - Feb 2022.pdf",
+              "size": 46257,
+              "added": "2026-11-28T05:00:00Z"
+            },
+            {
+              "name": "BEE PYQ - May 2024.pdf",
+              "path": "files/sem-1/Basic Electrical Engineering/pyq/BEE PYQ - May 2024.pdf",
+              "size": 108740,
+              "added": "2026-11-28T05:00:00Z"
+            },
+            {
+              "name": "BEE PYQ - Dec 2025.pdf",
+              "path": "files/sem-1/Basic Electrical Engineering/pyq/BEE PYQ - Dec 2025.pdf",
+              "size": 325457,
+              "added": "2026-11-28T06:00:00Z"
+            }
+          ],
+          "practical": [],
+          "assignment": []
+        }
+      }
+    },
+    "3": {
+      "syllabus": [],
+      "subjects": {
+        "AI Lab (Python)": {
+          "notes": [],
+          "pyq": [],
+          "practical": [
+            {
+              "name": "AI Lab - Complete Practical File (Programs 1-14).pdf",
+              "path": "files/sem-3/AI Lab (Python)/practical/AI Lab - Complete Practical File (Programs 1-14).pdf",
+              "size": 2790581,
+              "added": "2026-11-29T01:00:00Z"
+            }
+          ],
+          "assignment": []
+        },
+        "DBMS Lab": {
+          "notes": [],
+          "pyq": [],
+          "practical": [
+            {
+              "name": "DBMS Lab - Practical File (Experiments 1-8).pdf",
+              "path": "files/sem-3/DBMS Lab/practical/DBMS Lab - Practical File (Experiments 1-8).pdf",
+              "size": 1833567,
+              "added": "2026-11-29T01:00:00Z"
+            }
+          ],
+          "assignment": []
+        },
+        "DSA Lab (C)": {
+          "notes": [],
+          "pyq": [],
+          "practical": [
+            {
+              "name": "DSA Lab - Complete Practical File (Programs 1-14).pdf",
+              "path": "files/sem-3/DSA Lab (C)/practical/DSA Lab - Complete Practical File (Programs 1-14).pdf",
+              "size": 4377979,
+              "added": "2026-11-29T01:00:00Z"
+            }
+          ],
+          "assignment": []
+        },
+        "OOPS Lab (C++)": {
+          "notes": [
+            {
+              "name": "OOPS Lab Manual (College).pdf",
+              "path": "files/sem-3/OOPS Lab (C++)/notes/OOPS Lab Manual (College).pdf",
+              "size": 294952,
+              "added": "2026-11-29T01:00:00Z"
+            }
+          ],
+          "pyq": [],
+          "practical": [
+            {
+              "name": "OOPS Lab - Practical File (Programs 1-12).pdf",
+              "path": "files/sem-3/OOPS Lab (C++)/practical/OOPS Lab - Practical File (Programs 1-12).pdf",
+              "size": 2487515,
+              "added": "2026-11-29T01:00:00Z"
+            }
+          ],
+          "assignment": []
+        },
+        "Python Lab": {
+          "notes": [],
+          "pyq": [],
+          "practical": [
+            {
+              "name": "Python Lab - Complete Practical File (Experiments 1-15).pdf",
+              "path": "files/sem-3/Python Lab/practical/Python Lab - Complete Practical File (Experiments 1-15).pdf",
+              "size": 2896813,
+              "added": "2026-11-29T01:00:00Z"
+            }
+          ],
+          "assignment": []
+        }
+      }
+    },
+    "4": {
+      "syllabus": [
+        {
+          "name": "4th Sem Syllabus (MDU).pdf",
+          "path": "files/sem-4/syllabus/4th Sem Syllabus (MDU).pdf",
+          "size": 427918,
+          "added": "2026-11-29T21:00:00Z"
+        }
+      ],
+      "subjects": {
+        "Computer Networks": {
+          "notes": [],
+          "pyq": [
+            {
+              "name": "CN PYQs - Dec 2022 & May 2025.pdf",
+              "path": "files/sem-4/Computer Networks/pyq/CN PYQs - Dec 2022 & May 2025.pdf",
+              "size": 4680871,
+              "added": "2026-11-29T21:00:00Z"
+            },
+            {
+              "name": "CN PYQs - March 2021 & more.pdf",
+              "path": "files/sem-4/Computer Networks/pyq/CN PYQs - March 2021 & more.pdf",
+              "size": 1008420,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ],
+          "practical": [
+            {
+              "name": "CN Lab - Complete Practical File (1-10).pdf",
+              "path": "files/sem-4/Computer Networks/practical/CN Lab - Complete Practical File (1-10).pdf",
+              "size": 9041143,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ],
+          "assignment": [
+            {
+              "name": "DNS - Architecture and Working (Presentation).pdf",
+              "path": "files/sem-4/Computer Networks/assignment/DNS - Architecture and Working (Presentation).pdf",
+              "size": 1516733,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ]
+        },
+        "Computer Organization & Architecture": {
+          "notes": [],
+          "pyq": [
+            {
+              "name": "COA PYQs - 2021 to 2025.pdf",
+              "path": "files/sem-4/Computer Organization & Architecture/pyq/COA PYQs - 2021 to 2025.pdf",
+              "size": 3794976,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ],
+          "practical": [],
+          "assignment": [
+            {
+              "name": "COA Assignment 2.pdf",
+              "path": "files/sem-4/Computer Organization & Architecture/assignment/COA Assignment 2.pdf",
+              "size": 1350880,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ]
+        },
+        "Design & Analysis of Algorithms": {
+          "notes": [
+            {
+              "name": "P, NP, NP-Complete & NP-Hard Diagram.png",
+              "path": "files/sem-4/Design & Analysis of Algorithms/notes/P, NP, NP-Complete & NP-Hard Diagram.png",
+              "size": 1345026,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ],
+          "pyq": [
+            {
+              "name": "DAA PYQ - May 2026.pdf",
+              "path": "files/sem-4/Design & Analysis of Algorithms/pyq/DAA PYQ - May 2026.pdf",
+              "size": 290978,
+              "added": "2026-11-30T07:00:00Z"
+            },
+            {
+              "name": "DAA PYQ - May 2025.pdf",
+              "path": "files/sem-4/Design & Analysis of Algorithms/pyq/DAA PYQ - May 2025.pdf",
+              "size": 685855,
+              "added": "2026-11-29T21:00:00Z"
+            },
+            {
+              "name": "DAA PYQs - 2020 to 2025.pdf",
+              "path": "files/sem-4/Design & Analysis of Algorithms/pyq/DAA PYQs - 2020 to 2025.pdf",
+              "size": 3826998,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ],
+          "practical": [
+            {
+              "name": "DAA Lab - Complete Practical File.pdf",
+              "path": "files/sem-4/Design & Analysis of Algorithms/practical/DAA Lab - Complete Practical File.pdf",
+              "size": 2076268,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ],
+          "assignment": [
+            {
+              "name": "DAA Assignment.pdf",
+              "path": "files/sem-4/Design & Analysis of Algorithms/assignment/DAA Assignment.pdf",
+              "size": 1408940,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ]
+        },
+        "Discrete Mathematics": {
+          "notes": [],
+          "pyq": [
+            {
+              "name": "Discrete Maths PYQ - May 2026.pdf",
+              "path": "files/sem-4/Discrete Mathematics/pyq/Discrete Maths PYQ - May 2026.pdf",
+              "size": 315509,
+              "added": "2026-11-30T07:00:00Z"
+            },
+            {
+              "name": "Discrete Maths PYQs - 2020 to 2025.pdf",
+              "path": "files/sem-4/Discrete Mathematics/pyq/Discrete Maths PYQs - 2020 to 2025.pdf",
+              "size": 2179535,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ],
+          "practical": [],
+          "assignment": [
+            {
+              "name": "Discrete Maths Assignment 1.pdf",
+              "path": "files/sem-4/Discrete Mathematics/assignment/Discrete Maths Assignment 1.pdf",
+              "size": 2700939,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ]
+        },
+        "Introduction to Machine Learning": {
+          "notes": [],
+          "pyq": [
+            {
+              "name": "IML PYQs - 2024 & 2025.pdf",
+              "path": "files/sem-4/Introduction to Machine Learning/pyq/IML PYQs - 2024 & 2025.pdf",
+              "size": 1945062,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ],
+          "practical": [
+            {
+              "name": "IML Lab - Complete Practical File.pdf",
+              "path": "files/sem-4/Introduction to Machine Learning/practical/IML Lab - Complete Practical File.pdf",
+              "size": 5355557,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ],
+          "assignment": [
+            {
+              "name": "ML Assignment 1.pdf",
+              "path": "files/sem-4/Introduction to Machine Learning/assignment/ML Assignment 1.pdf",
+              "size": 2054604,
+              "added": "2026-11-29T21:00:00Z"
+            },
+            {
+              "name": "Machine Learning (Presentation).pdf",
+              "path": "files/sem-4/Introduction to Machine Learning/assignment/Machine Learning (Presentation).pdf",
+              "size": 1817540,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ]
+        },
+        "Operating Systems": {
+          "notes": [],
+          "pyq": [
+            {
+              "name": "OS PYQ - May 2026.pdf",
+              "path": "files/sem-4/Operating Systems/pyq/OS PYQ - May 2026.pdf",
+              "size": 266034,
+              "added": "2026-11-30T07:00:00Z"
+            },
+            {
+              "name": "OS PYQs - 2022 to 2025.pdf",
+              "path": "files/sem-4/Operating Systems/pyq/OS PYQs - 2022 to 2025.pdf",
+              "size": 3248939,
+              "added": "2026-11-29T21:00:00Z"
+            },
+            {
+              "name": "OS PYQs - 2021, 2022, 2023, 2025 (Scanned).pdf",
+              "path": "files/sem-4/Operating Systems/pyq/OS PYQs - 2021, 2022, 2023, 2025 (Scanned).pdf",
+              "size": 1764634,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ],
+          "practical": [
+            {
+              "name": "OS Lab - Complete Practical File (1-10).pdf",
+              "path": "files/sem-4/Operating Systems/practical/OS Lab - Complete Practical File (1-10).pdf",
+              "size": 6663504,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ],
+          "assignment": []
+        },
+        "Universal Human Values": {
+          "notes": [
+            {
+              "name": "UHV Complete Notes (Q&A).pdf",
+              "path": "files/sem-4/Universal Human Values/notes/UHV Complete Notes (Q&A).pdf",
+              "size": 17007406,
+              "added": "2026-11-29T21:00:00Z"
+            },
+            {
+              "name": "Purpose and Motivation of UHV Course.pdf",
+              "path": "files/sem-4/Universal Human Values/notes/Purpose and Motivation of UHV Course.pdf",
+              "size": 70910,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ],
+          "pyq": [
+            {
+              "name": "UHV PYQ - May 2025.pdf",
+              "path": "files/sem-4/Universal Human Values/pyq/UHV PYQ - May 2025.pdf",
+              "size": 826349,
+              "added": "2026-11-29T21:00:00Z"
+            },
+            {
+              "name": "UHV PYQ - Dec 2025 (1st Sem H-Scheme).pdf",
+              "path": "files/sem-4/Universal Human Values/pyq/UHV PYQ - Dec 2025 (1st Sem H-Scheme).pdf",
+              "size": 582840,
+              "added": "2026-11-30T02:00:00Z"
+            }
+          ],
+          "practical": [],
+          "assignment": []
+        },
+        "Design Thinking Lab": {
+          "notes": [],
+          "pyq": [],
+          "practical": [
+            {
+              "name": "Design Thinking Lab File.pdf",
+              "path": "files/sem-4/Design Thinking Lab/practical/Design Thinking Lab File.pdf",
+              "size": 5023855,
+              "added": "2026-11-29T21:00:00Z"
+            }
+          ],
+          "assignment": []
+        }
+      }
+    },
+    "5": {
+      "syllabus": [
+        {
+          "name": "5th & 6th Sem Syllabus (MDU).pdf",
+          "path": "files/sem-5/syllabus/5th & 6th Sem Syllabus (MDU).pdf",
+          "size": 1141819,
+          "added": "2026-12-01T13:00:00Z"
+        },
+        {
+          "name": "Elective-I Syllabus (SE, SPSA, DIP).pdf",
+          "path": "files/sem-5/syllabus/Elective-I Syllabus (SE, SPSA, DIP).pdf",
+          "size": 567007,
+          "added": "2026-12-01T13:00:00Z"
+        }
+      ],
+      "subjects": {
+        "Software Engineering": {
+          "notes": [
+            {
+              "name": "Software Engineering - Complete Exam Guide.pdf",
+              "path": "files/sem-5/Software Engineering/notes/Software Engineering - Complete Exam Guide.pdf",
+              "size": 3448818,
+              "added": "2026-12-02T08:00:00Z",
+              "featured": true
+            }
+          ],
+          "pyq": [
+            {
+              "name": "SE PYQ - 2023.pdf",
+              "path": "files/sem-5/Software Engineering/pyq/SE PYQ - 2023.pdf",
+              "size": 985661,
+              "added": "2026-12-01T21:00:00Z"
+            },
+            {
+              "name": "SE PYQ - 2024.pdf",
+              "path": "files/sem-5/Software Engineering/pyq/SE PYQ - 2024.pdf",
+              "size": 1119202,
+              "added": "2026-12-01T21:00:00Z"
+            },
+            {
+              "name": "SE PYQ - 2025.pdf",
+              "path": "files/sem-5/Software Engineering/pyq/SE PYQ - 2025.pdf",
+              "size": 1438485,
+              "added": "2026-12-01T21:00:00Z"
+            }
+          ],
+          "practical": [],
+          "assignment": []
+        },
+        "Programming in Java": {
+          "notes": [
+            {
+              "name": "Programming in Java - Complete Exam Guide.pdf",
+              "path": "files/sem-5/Programming in Java/notes/Programming in Java - Complete Exam Guide.pdf",
+              "size": 3864460,
+              "added": "2026-12-02T07:00:00Z",
+              "featured": true
+            }
+          ],
+          "pyq": [],
+          "practical": [
+            {
+              "name": "Java Lab - Complete Practical File.pdf",
+              "path": "files/sem-5/Programming in Java/practical/Java Lab - Complete Practical File.pdf",
+              "size": 2298055,
+              "added": "2026-12-01T23:00:00Z"
+            }
+          ],
+          "assignment": []
+        },
+        "Neural Networks": {
+          "notes": [
+            {
+              "name": "Neural Networks - Complete Exam Guide.pdf",
+              "path": "files/sem-5/Neural Networks/notes/Neural Networks - Complete Exam Guide.pdf",
+              "size": 2747935,
+              "added": "2026-12-02T06:00:00Z",
+              "featured": true
+            }
+          ],
+          "pyq": [],
+          "practical": [
+            {
+              "name": "Neural Networks - Practical File.pdf",
+              "path": "files/sem-5/Neural Networks/practical/Neural Networks - Practical File.pdf",
+              "size": 2497012,
+              "added": "2026-12-01T23:00:00Z"
+            }
+          ],
+          "assignment": []
+        },
+        "Recommender Systems": {
+          "notes": [
+            {
+              "name": "Recommender Systems - Complete Exam Guide.pdf",
+              "path": "files/sem-5/Recommender Systems/notes/Recommender Systems - Complete Exam Guide.pdf",
+              "size": 2576346,
+              "added": "2026-12-02T05:00:00Z",
+              "featured": true
+            }
+          ],
+          "pyq": [],
+          "practical": [
+            {
+              "name": "Recommender Systems - Practical File.pdf",
+              "path": "files/sem-5/Recommender Systems/practical/Recommender Systems - Practical File.pdf",
+              "size": 3968128,
+              "added": "2026-12-01T23:00:00Z"
+            }
+          ],
+          "assignment": []
+        },
+        "Economics for Engineers": {
+          "notes": [
+            {
+              "name": "Economics for Engineers - Complete Exam Guide.pdf",
+              "path": "files/sem-5/Economics for Engineers/notes/Economics for Engineers - Complete Exam Guide.pdf",
+              "size": 3269742,
+              "added": "2026-12-02T04:00:00Z",
+              "featured": true
+            }
+          ],
+          "pyq": [],
+          "practical": [],
+          "assignment": []
+        },
+        "Environmental Science": {
+          "notes": [
+            {
+              "name": "Environmental Science - Complete Exam Guide.pdf",
+              "path": "files/sem-5/Environmental Science/notes/Environmental Science - Complete Exam Guide.pdf",
+              "size": 6988065,
+              "added": "2026-12-02T03:00:00Z",
+              "featured": true
+            }
+          ],
+          "pyq": [],
+          "practical": [],
+          "assignment": []
+        }
+      }
+    }
+  }
+}

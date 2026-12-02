@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /study-vault/admin/
+
+Sitemap: https://hcjaat.github.io/study-vault/sitemap.xml
