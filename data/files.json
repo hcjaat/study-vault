@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T09:00:00Z",
+  "updated": "2026-12-02T17:10:26.000Z",
   "semesters": {
     "1": {
       "syllabus": [
@@ -498,8 +498,7 @@
               "name": "Economics for Engineers - Complete Exam Guide.pdf",
               "path": "files/sem-5/Economics for Engineers/notes/Economics for Engineers - Complete Exam Guide.pdf",
               "size": 3269742,
-              "added": "2026-12-02T04:00:00Z",
-              "featured": true
+              "added": "2026-12-02T04:00:00Z"
             }
           ],
           "pyq": [],
