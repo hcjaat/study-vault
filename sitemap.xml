@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hcjaat.github.io/study-vault/</loc><lastmod>2026-12-02</lastmod><priority>1.0</priority></url>
-  <url><loc>https://hcjaat.github.io/study-vault/semester.html?sem=1</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
-  <url><loc>https://hcjaat.github.io/study-vault/semester.html?sem=3</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
-  <url><loc>https://hcjaat.github.io/study-vault/semester.html?sem=4</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
-  <url><loc>https://hcjaat.github.io/study-vault/semester.html?sem=5</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hcjaat.github.io/study-vault/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
+  <url><loc>https://hcjaat.github.io/study-vault/semester.html?sem=1</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hcjaat.github.io/study-vault/semester.html?sem=3</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hcjaat.github.io/study-vault/semester.html?sem=4</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hcjaat.github.io/study-vault/semester.html?sem=5</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
   <url><loc>https://hcjaat.github.io/study-vault/files/sem-1/syllabus/Basic%20Electrical%20Engineering%20Syllabus.pdf</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://hcjaat.github.io/study-vault/files/sem-1/Basic%20Electrical%20Engineering/pyq/BEE%20PYQ%20-%20Dec%202018.pdf</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://hcjaat.github.io/study-vault/files/sem-1/Basic%20Electrical%20Engineering/pyq/BEE%20PYQ%20-%20May%202019.pdf</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
@@ -61,4 +61,5 @@
   <url><loc>https://hcjaat.github.io/study-vault/files/sem-5/Recommender%20Systems/practical/Recommender%20Systems%20-%20Practical%20File.pdf</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://hcjaat.github.io/study-vault/files/sem-5/Economics%20for%20Engineers/notes/Economics%20for%20Engineers%20-%20Complete%20Exam%20Guide.pdf</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://hcjaat.github.io/study-vault/files/sem-5/Environmental%20Science/notes/Environmental%20Science%20-%20Complete%20Exam%20Guide.pdf</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hcjaat.github.io/study-vault/files/sem-5/Data%20Visulisation%20Lab/practical/Data_Visualization_Practicals.pdf</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
 </urlset>

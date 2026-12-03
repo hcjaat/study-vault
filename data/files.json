@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T17:10:37.674Z",
+  "updated": "2026-12-03T07:04:04.400Z",
   "semesters": {
     "1": {
       "syllabus": [
@@ -518,6 +518,19 @@
           ],
           "pyq": [],
           "practical": [],
+          "assignment": []
+        },
+        "Data Visulisation Lab": {
+          "notes": [],
+          "pyq": [],
+          "practical": [
+            {
+              "name": "Data_Visualization_Practicals.pdf",
+              "path": "files/sem-5/Data Visulisation Lab/practical/Data_Visualization_Practicals.pdf",
+              "size": 3964349,
+              "added": "2026-12-03T07:04:04.400Z"
+            }
+          ],
           "assignment": []
         }
       }
