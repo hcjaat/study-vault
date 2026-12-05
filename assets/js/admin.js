@@ -1,8 +1,9 @@
 // ============================================================
 //  Study Vault — admin dashboard (Firebase Google login)
 //  Roles:
-//   • Super User (window.SUPER_USER) — everything + admins + notifications
-//   • Admin (email in Firestore /admins) — upload only
+//   • Super User (window.SUPER_USER) — everything + manage admins + GitHub token
+//   • Admin (email in Firestore /admins) — upload, delete, rename, featured
+//  Every change notifies everyone else (realtime bell + toast).
 //  Files go to GitHub — every action = ONE git commit
 //  (files + data/files.json + sitemap.xml).
 // ============================================================
@@ -12,7 +13,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, setDoc, deleteDoc, updateDoc, collection, addDoc,
-  query, orderBy, limit, onSnapshot, serverTimestamp
+  query, orderBy, limit, onSnapshot, serverTimestamp, arrayUnion
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const CFG = window.SITE_CONFIG || {};
@@ -298,12 +299,13 @@ $("#form-setup").addEventListener("submit", async (e) => {
 async function enterDash() {
   show("dash");
   $("#repo-line").textContent = `${S.owner}/${S.repo} · branch ${S.branch}`;
-  $("#role-line").textContent = isSuper() ? "// super user" : "// admin · upload only";
-  $("#manage-title").textContent = isSuper() ? "Manage files" : "Files on the site";
+  $("#role-line").textContent = isSuper() ? "// super user" : "// admin";
+  $("#manage-title").textContent = "Manage files";
   $("#user-chip").innerHTML = `${S.user.photo ? `<img src="${esc(S.user.photo)}" alt="" referrerpolicy="no-referrer" />` : ""}<span>${esc(S.user.name)}</span><em class="role ${S.role}">${isSuper() ? "SUPER" : "ADMIN"}</em>`;
   $("#settings-repo").textContent = `Connected to ${S.owner}/${S.repo} (${S.branch}).`;
   buildSegs();
-  if (isSuper()) { watchNotifications(); watchAdmins(); }
+  watchNotifications();
+  if (isSuper()) watchAdmins();
   await refresh();
 }
 
@@ -395,7 +397,7 @@ $("#btn-upload").addEventListener("click", async () => {
   const isSyl = ui.upType === "syllabus";
   const subject = isSyl ? "" : cleanSeg($("#up-subject").value);
   if (!isSyl && !subject) { toast("Type or pick a subject first.", "err"); $("#up-subject").focus(); return; }
-  const featured = isSuper() && !isSyl && $("#up-featured").checked;
+  const featured = !isSyl && $("#up-featured").checked;
   const items = ui.queue.filter((q) => q.status === "ready");
   if (!items.length) return;
   const sem = ui.upSem, kind = ui.upType;
@@ -437,15 +439,7 @@ $("#btn-upload").addEventListener("click", async () => {
     items.forEach((q) => (q.status = "done ✓")); renderQueue();
     toast(`${items.length} file${items.length > 1 ? "s" : ""} uploaded. Live on the site in ~1–2 min.`);
     $("#up-featured").checked = false;
-    // 🔔 tell the super user
-    if (!isSuper()) {
-      try {
-        await addDoc(collection(db, "notifications"), {
-          by: S.user.email, byName: S.user.name, action: "upload", sem, subject: isSyl ? "Syllabus" : finalSubject,
-          kind, files: names.slice(0, 50), count: names.length, at: serverTimestamp(), read: false
-        });
-      } catch (e) { console.warn("notification failed", e); }
-    }
+    notify("upload", { sem, subject: isSyl ? "Syllabus" : finalSubject, kind, files: names.slice(0, 50) });
     setTimeout(() => { ui.queue = ui.queue.filter((q) => q.status !== "done ✓"); renderQueue(); }, 2500);
     ui.mgSem = sem; buildSegs(); renderAll();
   } catch (err) {
@@ -468,14 +462,13 @@ function renderManage() {
       <span class="badge ${kind} mono">${KIND_LABEL[kind] || kind}</span>
       <div class="m-info">
         <span class="m-name">${f.featured ? '<span class="m-feat" title="Featured">★</span>' : ""}${esc(f.name)}</span>
-        <span class="m-meta mono">${fmtSize(f.size)}${f.added ? " · " + fmtDate(f.added) : ""}${f.by && isSuper() ? " · " + esc(f.by.split("@")[0]) : ""}</span>
+        <span class="m-meta mono">${fmtSize(f.size)}${f.added ? " · " + fmtDate(f.added) : ""}${f.by ? " · " + esc(f.by.split("@")[0]) : ""}</span>
       </div>
       <div class="m-actions">
         <a class="mini-btn" href="../${encPath(f.path)}" target="_blank" rel="noopener">Open</a>
-        ${isSuper() ? `
-          ${kind === "syllabus" ? "" : `<button type="button" class="mini-btn star ${f.featured ? "on" : ""}" data-act="feature" title="${f.featured ? "Remove from Featured" : "Mark as Featured"}">★</button>`}
-          <button type="button" class="mini-btn" data-act="rename">Rename</button>
-          <button type="button" class="mini-btn danger" data-act="delete">Delete</button>` : ""}
+        ${kind === "syllabus" ? "" : `<button type="button" class="mini-btn star ${f.featured ? "on" : ""}" data-act="feature" title="${f.featured ? "Remove from Featured" : "Mark as Featured"}">★</button>`}
+        <button type="button" class="mini-btn" data-act="rename">Rename</button>
+        <button type="button" class="mini-btn danger" data-act="delete">Delete</button>
       </div>
     </li>`;
   const match = (f, name) => !q || f.name.toLowerCase().includes(q) || name.toLowerCase().includes(q);
@@ -500,7 +493,7 @@ function findEntry(m, sem, subject, kind, path) {
 }
 
 function onManageClick(e) {
-  if (S.busy || !isSuper()) return;
+  if (S.busy) return;
   const btn = e.currentTarget;
   const li = btn.closest(".m-file");
   const ctx = { sem: ui.mgSem, subject: li.dataset.subject, kind: li.dataset.kind, path: li.dataset.path };
@@ -528,6 +521,7 @@ async function doDelete(ctx) {
       entries.push({ path: ctx.path, mode: "100644", type: "blob", sha: null });
     });
     toast(`Deleted "${removed}".`);
+    notify("delete", { sem: ctx.sem, subject: ctx.kind === "syllabus" ? "Syllabus" : ctx.subject, kind: ctx.kind, files: [removed] });
     renderAll();
   } catch (err) { toast("Delete failed: " + err.message, "err", 7000); }
   finally { setBusy(false); }
@@ -544,6 +538,7 @@ async function doFeature(ctx) {
       if (on) hit.f.featured = true; else delete hit.f.featured;
     });
     toast(on ? `★ "${name}" is now Featured.` : `"${name}" removed from Featured.`);
+    notify(on ? "feature" : "unfeature", { sem: ctx.sem, subject: ctx.subject, kind: ctx.kind, files: [name] });
     renderAll();
   } catch (err) { toast("Failed: " + err.message, "err", 7000); }
   finally { setBusy(false); }
@@ -566,18 +561,20 @@ function startRename(li, ctx) {
     if (newName === old) { cancel(); return; }
     setBusy(true);
     try {
+      let finalName = newName;
       await commit(`Rename ${old} → ${newName}`, async (m, entries, c) => {
         const hit = findEntry(m, ctx.sem, ctx.subject, ctx.kind, ctx.path);
         if (!hit) throw new Error("File not found — refresh the list.");
         const existing = new Set(hit.list.filter((_, i) => i !== hit.idx).map((f) => f.name.toLowerCase()));
-        const finalName = uniqueName(newName, existing);
+        finalName = uniqueName(newName, existing);
         const newPath = filePath(ctx.sem, ctx.subject, ctx.kind, finalName);
         const sha = await blobShaAt(c.tree, ctx.path);
         entries.push({ path: newPath, mode: "100644", type: "blob", sha });
         entries.push({ path: ctx.path, mode: "100644", type: "blob", sha: null });
         hit.f.name = finalName; hit.f.path = newPath;
       });
-      toast(`Renamed to "${newName}".`);
+      toast(`Renamed to "${finalName}".`);
+      notify("rename", { sem: ctx.sem, subject: ctx.kind === "syllabus" ? "Syllabus" : ctx.subject, kind: ctx.kind, files: [old, finalName] });
       renderAll();
     } catch (err) { toast("Rename failed: " + err.message, "err", 7000); cancel(); }
     finally { setBusy(false); }
@@ -588,7 +585,7 @@ function startRename(li, ctx) {
 }
 
 // ============================================================
-//  SUPER USER: notifications, admins, settings
+//  NOTIFICATIONS (everyone) · ADMINS + SETTINGS (super user)
 // ============================================================
 function openModal(id) { $(id).hidden = false; }
 $$(".modal").forEach((m) => {
@@ -596,21 +593,54 @@ $$(".modal").forEach((m) => {
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") $$(".modal").forEach((m) => (m.hidden = true)); });
 
+// One shared feed. Each user has their own read / cleared state (readBy / hiddenBy),
+// and never sees their own actions.
+async function notify(action, d) {
+  const files = d.files || [];
+  try {
+    await addDoc(collection(db, "notifications"), {
+      by: S.user.email, byName: S.user.name, action, sem: d.sem, subject: d.subject || "", kind: d.kind,
+      files, count: files.length, at: serverTimestamp(), readBy: [S.user.email], hiddenBy: []
+    });
+  } catch (e) { console.warn("notification failed", e); }
+}
+const ACTION_TEXT = {
+  upload: (n) => `uploaded <strong>${n.count}</strong> file${n.count > 1 ? "s" : ""}`,
+  delete: () => "deleted",
+  rename: () => "renamed",
+  feature: () => "marked ★ Featured",
+  unfeature: () => "removed ★ Featured from"
+};
+const ACTION_PLAIN = {
+  upload: (n) => `uploaded ${n.count} file${n.count > 1 ? "s" : ""}`,
+  delete: (n) => `deleted "${(n.files || [])[0] || "a file"}"`,
+  rename: (n) => `renamed "${(n.files || [])[0]}" → "${(n.files || [])[1]}"`,
+  feature: (n) => `featured "${(n.files || [])[0]}"`,
+  unfeature: (n) => `un-featured "${(n.files || [])[0]}"`
+};
+const me = () => S.user && S.user.email;
+// old notifications (before readBy existed) used a single `read` flag
+const isUnread = (n) => !(n.readBy ? n.readBy.includes(me()) : n.read);
 let notifs = [], notifFirst = true;
 function watchNotifications() {
-  const qy = query(collection(db, "notifications"), orderBy("at", "desc"), limit(60));
+  notifs = []; notifFirst = true;
+  const qy = query(collection(db, "notifications"), orderBy("at", "desc"), limit(100));
   S.unsub.push(onSnapshot(qy, (snap) => {
     const prevIds = new Set(notifs.map((n) => n.id));
-    notifs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-    const unread = notifs.filter((n) => !n.read);
+    notifs = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+      .filter((n) => n.by !== me() && !(n.hiddenBy || []).includes(me()));
+    const unread = notifs.filter(isUnread);
     const bc = $("#bell-count");
     bc.textContent = unread.length > 9 ? "9+" : unread.length;
     bc.hidden = unread.length === 0;
     $("#btn-bell").classList.toggle("ring", unread.length > 0);
     if (!notifFirst) {
-      notifs.filter((n) => !prevIds.has(n.id) && !n.read).forEach((n) =>
-        toast(`🔔 ${n.byName || n.by} uploaded ${n.count} file${n.count > 1 ? "s" : ""} — Sem ${n.sem} › ${n.subject}`, "ok", 7000));
-      if (unread.length) refresh();
+      const fresh = notifs.filter((n) => !prevIds.has(n.id) && isUnread(n));
+      fresh.forEach((n) => {
+        const f = ACTION_PLAIN[n.action] || ACTION_PLAIN.upload;
+        toast(`🔔 ${n.byName || n.by} ${f(n)} — Sem ${n.sem} › ${n.subject}`, "ok", 7000);
+      });
+      if (fresh.length && !S.busy) refresh();
     }
     notifFirst = false;
     renderNotifs();
@@ -620,26 +650,31 @@ function renderNotifs() {
   const list = $("#notif-list");
   if (!notifs.length) { list.innerHTML = `<li class="notif-empty muted small">Koi notification nahi. Sab shaant hai. 😴</li>`; return; }
   list.innerHTML = notifs.map((n) => {
+    const unread = isUnread(n);
     const where = n.kind === "syllabus" ? `Sem ${pad(n.sem)} › Syllabus` : `Sem ${pad(n.sem)} › ${esc(n.subject)} › ${KIND_NAME[n.kind] || n.kind}`;
-    const files = (n.files || []).slice(0, 4).map((f) => `<span class="nf-file">${esc(f)}</span>`).join("") + ((n.files || []).length > 4 ? `<span class="nf-file more">+${n.files.length - 4} more</span>` : "");
-    return `<li class="notif ${n.read ? "" : "unread"}" data-id="${esc(n.id)}">
+    const fl = n.action === "rename" ? [`${(n.files || [])[0]} → ${(n.files || [])[1]}`] : (n.files || []);
+    const files = fl.slice(0, 4).map((f) => `<span class="nf-file">${esc(f)}</span>`).join("") + (fl.length > 4 ? `<span class="nf-file more">+${fl.length - 4} more</span>` : "");
+    const verb = (ACTION_TEXT[n.action] || ACTION_TEXT.upload)(n);
+    return `<li class="notif ${unread ? "unread" : ""}" data-id="${esc(n.id)}">
       <div class="nf-dot" aria-hidden="true"></div>
       <div class="nf-body">
-        <p><strong>${esc(n.byName || n.by)}</strong> uploaded <strong>${n.count}</strong> file${n.count > 1 ? "s" : ""} <span class="mono nf-where">${where}</span></p>
+        <p><strong>${esc(n.byName || n.by)}</strong> ${verb} <span class="mono nf-where">${where}</span></p>
         <div class="nf-files">${files}</div>
         <span class="nf-time mono">${esc(n.by)} · ${ago(toDate(n.at))}</span>
       </div>
-      ${n.read ? "" : `<button type="button" class="mini-btn" data-read="${esc(n.id)}">Read</button>`}
+      ${unread ? `<button type="button" class="mini-btn" data-read="${esc(n.id)}">Read</button>` : ""}
     </li>`;
   }).join("");
-  list.querySelectorAll("[data-read]").forEach((b) => b.addEventListener("click", () => updateDoc(doc(db, "notifications", b.dataset.read), { read: true })));
+  list.querySelectorAll("[data-read]").forEach((b) => b.addEventListener("click", () => markRead(b.dataset.read)));
 }
+const markRead = (id) => updateDoc(doc(db, "notifications", id), { readBy: arrayUnion(me()) }).catch((e) => console.warn(e));
 $("#btn-bell").addEventListener("click", () => openModal("#modal-notif"));
 $("#notif-read").addEventListener("click", async () => {
-  await Promise.all(notifs.filter((n) => !n.read).map((n) => updateDoc(doc(db, "notifications", n.id), { read: true })));
+  await Promise.all(notifs.filter(isUnread).map((n) => markRead(n.id)));
 });
 $("#notif-clear").addEventListener("click", async () => {
-  await Promise.all(notifs.filter((n) => n.read).map((n) => deleteDoc(doc(db, "notifications", n.id))));
+  await Promise.all(notifs.filter((n) => !isUnread(n)).map((n) =>
+    updateDoc(doc(db, "notifications", n.id), { hiddenBy: arrayUnion(me()) }).catch((e) => console.warn(e))));
 });
 
 let admins = [];

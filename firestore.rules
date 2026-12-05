@@ -21,12 +21,25 @@ service cloud.firestore {
       allow write: if isSuper();
     }
 
-    // Notifications — admins create (as themselves, unread), only super user reads/updates/deletes
+    // Notifications — one shared feed for super user + admins.
+    // Anyone can post (as themselves). Updates may only add YOUR email to readBy / hiddenBy.
+    function onlyAddsMe(field) {
+      return request.resource.data.get(field, []).toSet()
+               .difference(resource.data.get(field, []).toSet()).hasOnly([me()])
+          && resource.data.get(field, []).toSet()
+               .difference(request.resource.data.get(field, []).toSet()).size() == 0;
+    }
     match /notifications/{id} {
+      allow read: if isSuper() || isAdmin();
       allow create: if (isSuper() || isAdmin())
                     && request.resource.data.by == me()
-                    && request.resource.data.read == false;
-      allow read, update, delete: if isSuper();
+                    && request.resource.data.action in ['upload', 'delete', 'rename', 'feature', 'unfeature']
+                    && request.resource.data.readBy == [me()]
+                    && request.resource.data.hiddenBy == [];
+      allow update: if (isSuper() || isAdmin())
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readBy', 'hiddenBy'])
+                    && onlyAddsMe('readBy') && onlyAddsMe('hiddenBy');
+      allow delete: if isSuper();
     }
 
     // everything else locked

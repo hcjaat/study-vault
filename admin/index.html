@@ -29,7 +29,7 @@
     </a>
     <nav class="nav-links" id="nav-dash" hidden>
       <a href="../" target="_blank" rel="noopener" class="hide-sm">View site ↗</a>
-      <button type="button" class="bell" id="btn-bell" data-super aria-label="Notifications">
+      <button type="button" class="bell" id="btn-bell" aria-label="Notifications">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>
         <span class="bell-count" id="bell-count" hidden>0</span>
       </button>
@@ -152,7 +152,7 @@
             </div>
           </div>
 
-          <label class="check" id="feat-field" data-super>
+          <label class="check" id="feat-field">
             <input type="checkbox" id="up-featured" />
             <span>Mark as <strong>⭐ Featured</strong> (shows on homepage)</span>
           </label>
@@ -211,7 +211,7 @@
         <h2 id="admins-title">👥 Admins</h2>
         <button type="button" class="q-x" data-close aria-label="Close">×</button>
       </div>
-      <p class="muted small">Admins can sign in with Google and <strong>only upload</strong>. You get a notification for every upload.</p>
+      <p class="muted small">Admins can sign in with Google and <strong>upload, delete, rename and feature</strong> files. Everyone gets a notification for every change. Only you can manage admins and the GitHub token.</p>
       <form id="form-admin" class="admin-add">
         <input type="email" id="admin-email" placeholder="friend@gmail.com" required autocomplete="off" />
         <input type="text" id="admin-name" placeholder="Name (optional)" autocomplete="off" />
