@@ -7,7 +7,6 @@
   <title>Admin — Study Vault</title>
   <meta name="theme-color" content="#05060f" />
   <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
-  <link rel="icon" href="../assets/img/icon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,14 +24,18 @@
 
   <header class="nav">
     <a href="../" class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <img src="../assets/img/logo.svg" alt="" width="28" height="28" />
-      </span>
+      <span class="brand-mark" aria-hidden="true"><img src="../assets/img/logo.svg" alt="" width="28" height="28" /></span>
       <span class="brand-text"><span data-site="siteTitle">Study Vault</span> <span class="admin-tag mono">admin</span></span>
     </a>
     <nav class="nav-links" id="nav-dash" hidden>
-      <a href="../" target="_blank" rel="noopener">View site ↗</a>
-      <button type="button" class="link-btn" id="btn-settings">Settings</button>
+      <a href="../" target="_blank" rel="noopener" class="hide-sm">View site ↗</a>
+      <button type="button" class="bell" id="btn-bell" data-super aria-label="Notifications">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>
+        <span class="bell-count" id="bell-count" hidden>0</span>
+      </button>
+      <button type="button" class="link-btn" id="btn-admins" data-super>Admins</button>
+      <button type="button" class="link-btn" id="btn-settings" data-super>Settings</button>
+      <span class="user-chip" id="user-chip"></span>
       <button type="button" class="link-btn" id="btn-logout">Logout</button>
     </nav>
   </header>
@@ -44,60 +47,66 @@
       <p class="mono muted">booting…</p>
     </section>
 
-    <!-- ============ LOGIN ============ -->
-    <section id="view-login" class="auth-wrap" hidden>
-      <form class="auth-card" id="form-login" autocomplete="on">
-        <p class="mono label">// restricted area</p>
-        <h1>Admin login</h1>
-        <p class="muted small">Only the site owner can upload or change files.</p>
-        <label class="field">
-          <span class="mono">Password</span>
-          <input type="password" id="login-pw" autocomplete="current-password" required autofocus />
-        </label>
-        <p class="form-msg" id="login-msg" role="alert"></p>
-        <button class="btn btn-primary btn-block" type="submit" id="login-btn">Unlock dashboard</button>
-        <button type="button" class="link-btn small center" id="goto-setup">Forgot password / token expired? Run setup again</button>
-      </form>
+    <!-- ============ FIREBASE NOT CONFIGURED ============ -->
+    <section id="view-config" class="auth-wrap" hidden>
+      <div class="auth-card">
+        <p class="mono label">// setup pending</p>
+        <h1>Firebase not connected</h1>
+        <p class="muted small">Paste your Firebase web config into <code>assets/js/firebase-config.js</code> and push it to GitHub. Then reload this page.</p>
+      </div>
     </section>
 
-    <!-- ============ SETUP ============ -->
+    <!-- ============ LOGIN ============ -->
+    <section id="view-login" class="auth-wrap" hidden>
+      <div class="auth-card">
+        <p class="mono label">// restricted area</p>
+        <h1>Admin login</h1>
+        <p class="muted small">Sign in with your Google account. Only the Super User and approved admins can enter.</p>
+        <button type="button" class="btn btn-google btn-block" id="btn-google">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          Sign in with Google
+        </button>
+        <p class="form-msg" id="login-msg" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- ============ NOT ALLOWED ============ -->
+    <section id="view-denied" class="auth-wrap" hidden>
+      <div class="auth-card">
+        <p class="mono label">// access denied</p>
+        <h1>Arre, entry nahi hai 🚫</h1>
+        <p class="muted small"><strong id="denied-email"></strong> is not an admin yet. Ask the Super User to add your Gmail from the dashboard, then sign in again.</p>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-denied-logout">Use another account</button>
+      </div>
+    </section>
+
+    <!-- ============ WAITING (admin, github not set) ============ -->
+    <section id="view-waiting" class="auth-wrap" hidden>
+      <div class="auth-card">
+        <p class="mono label">// almost there</p>
+        <h1>Dashboard not ready</h1>
+        <p class="muted small">The Super User hasn't connected GitHub yet. Try again in a while.</p>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-waiting-logout">Logout</button>
+      </div>
+    </section>
+
+    <!-- ============ GITHUB SETUP (super user) ============ -->
     <section id="view-setup" class="auth-wrap" hidden>
       <form class="auth-card wide" id="form-setup" autocomplete="off">
-        <p class="mono label">// first-time setup</p>
+        <p class="mono label">// one-time setup</p>
         <h1>Connect GitHub</h1>
-        <p class="muted small" id="setup-note">
-          This links the dashboard to your GitHub repo. You need a <strong>fine-grained token</strong> with
-          <strong>Contents: Read and write</strong> access to this repo only. Your token is encrypted with your password
-          before it is saved — nobody can use it without the password.
+        <p class="muted small">
+          Paste a <strong>fine-grained token</strong> with <strong>Contents: Read and write</strong> on the
+          <code>study-vault</code> repo only. It is stored in Firebase and only you and your admins can read it.
         </p>
         <div class="field-row">
-          <label class="field">
-            <span class="mono">GitHub username</span>
-            <input id="setup-owner" required spellcheck="false" autocapitalize="off" />
-          </label>
-          <label class="field">
-            <span class="mono">Repository name</span>
-            <input id="setup-repo" required spellcheck="false" autocapitalize="off" />
-          </label>
+          <label class="field"><span class="mono">GitHub username</span><input id="setup-owner" required spellcheck="false" autocapitalize="off" /></label>
+          <label class="field"><span class="mono">Repository</span><input id="setup-repo" required spellcheck="false" autocapitalize="off" /></label>
         </div>
-        <label class="field">
-          <span class="mono">GitHub token</span>
-          <input type="password" id="setup-token" required spellcheck="false" placeholder="github_pat_…" />
-        </label>
-        <div class="field-row">
-          <label class="field">
-            <span class="mono">New admin password</span>
-            <input type="password" id="setup-pw" required minlength="10" autocomplete="new-password" />
-          </label>
-          <label class="field">
-            <span class="mono">Confirm password</span>
-            <input type="password" id="setup-pw2" required minlength="10" autocomplete="new-password" />
-          </label>
-        </div>
-        <p class="muted small">Use at least 10 characters — mix words, numbers and symbols. Don't reuse your GitHub password.</p>
+        <label class="field"><span class="mono">GitHub token</span><input type="password" id="setup-token" required spellcheck="false" placeholder="github_pat_…" /></label>
         <p class="form-msg" id="setup-msg" role="alert"></p>
         <button class="btn btn-primary btn-block" type="submit" id="setup-btn">Save &amp; continue</button>
-        <button type="button" class="link-btn small center" id="goto-login" hidden>← Back to login</button>
+        <button type="button" class="link-btn small center" id="setup-cancel" hidden>← Back to dashboard</button>
       </form>
     </section>
 
@@ -105,7 +114,7 @@
     <section id="view-dash" hidden>
       <div class="dash-head">
         <div>
-          <p class="mono label">// control panel</p>
+          <p class="mono label" id="role-line">// control panel</p>
           <h1 class="dash-title">Dashboard</h1>
           <p class="muted small mono" id="repo-line"></p>
         </div>
@@ -143,7 +152,7 @@
             </div>
           </div>
 
-          <label class="check" id="feat-field">
+          <label class="check" id="feat-field" data-super>
             <input type="checkbox" id="up-featured" />
             <span>Mark as <strong>⭐ Featured</strong> (shows on homepage)</span>
           </label>
@@ -164,7 +173,7 @@
         <!-- MANAGE -->
         <section class="panel" id="panel-manage">
           <div class="panel-title-row">
-            <h2 class="panel-title"><span class="mono">02</span> Manage files</h2>
+            <h2 class="panel-title"><span class="mono">02</span> <span id="manage-title">Manage files</span></h2>
             <button type="button" class="icon-btn" id="btn-refresh" title="Refresh" aria-label="Refresh">
               <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
             </button>
@@ -180,27 +189,56 @@
     </section>
   </main>
 
-  <!-- SETTINGS DIALOG -->
+  <!-- NOTIFICATIONS (super user) -->
+  <div class="modal" id="modal-notif" hidden>
+    <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="notif-title">
+      <div class="modal-head">
+        <h2 id="notif-title">🔔 Notifications</h2>
+        <button type="button" class="q-x" data-close aria-label="Close">×</button>
+      </div>
+      <div class="modal-tools">
+        <button type="button" class="mini-btn" id="notif-read">Mark all read</button>
+        <button type="button" class="mini-btn danger" id="notif-clear">Clear read</button>
+      </div>
+      <ul class="notif-list" id="notif-list"></ul>
+    </div>
+  </div>
+
+  <!-- ADMINS (super user) -->
+  <div class="modal" id="modal-admins" hidden>
+    <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="admins-title">
+      <div class="modal-head">
+        <h2 id="admins-title">👥 Admins</h2>
+        <button type="button" class="q-x" data-close aria-label="Close">×</button>
+      </div>
+      <p class="muted small">Admins can sign in with Google and <strong>only upload</strong>. You get a notification for every upload.</p>
+      <form id="form-admin" class="admin-add">
+        <input type="email" id="admin-email" placeholder="friend@gmail.com" required autocomplete="off" />
+        <input type="text" id="admin-name" placeholder="Name (optional)" autocomplete="off" />
+        <button type="submit" class="btn btn-primary" id="admin-add-btn">Add</button>
+      </form>
+      <p class="form-msg" id="admin-msg" role="alert"></p>
+      <ul class="admin-list" id="admin-list"></ul>
+    </div>
+  </div>
+
+  <!-- SETTINGS (super user) -->
   <div class="modal" id="modal-settings" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-      <h2 id="settings-title">Change password</h2>
-      <form id="form-pw">
-        <label class="field"><span class="mono">New password</span><input type="password" id="new-pw" minlength="10" required autocomplete="new-password" /></label>
-        <label class="field"><span class="mono">Confirm</span><input type="password" id="new-pw2" minlength="10" required autocomplete="new-password" /></label>
-        <p class="form-msg" id="pw-msg" role="alert"></p>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-ghost" id="pw-cancel">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="pw-save">Save</button>
-        </div>
-      </form>
-      <hr class="sep-line" />
-      <p class="muted small">Token expired? Log out and use <em>“Run setup again”</em> on the login screen with a new token.</p>
+      <div class="modal-head">
+        <h2 id="settings-title">⚙️ Settings</h2>
+        <button type="button" class="q-x" data-close aria-label="Close">×</button>
+      </div>
+      <p class="muted small" id="settings-repo"></p>
+      <p class="muted small">GitHub token expired or changed? Update it here.</p>
+      <button type="button" class="btn btn-primary btn-block" id="btn-update-token">Update GitHub token</button>
     </div>
   </div>
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
   <script src="../assets/js/config.js"></script>
-  <script src="../assets/js/admin.js"></script>
+  <script src="../assets/js/firebase-config.js"></script>
+  <script type="module" src="../assets/js/admin.js"></script>
 </body>
 </html>

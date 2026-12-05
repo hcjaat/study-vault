@@ -47,5 +47,5 @@ window.SITE_CONFIG = {
   ],
 
   // Optional — admin dashboard khud detect kar leta hai
-  github: { owner: "", repo: "", branch: "main" }
+  github: { owner: "hcjaat", repo: "study-vault", branch: "main" }
 };

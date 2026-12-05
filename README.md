@@ -23,22 +23,23 @@ files/sem-N/syllabus/…
 3. **Pages on karo** → repo ki **Settings → Pages** → Source: *Deploy from a branch* →
    Branch: `main` / `(root)` → Save. 1–2 minute me site live:
    `https://<username>.github.io/study-vault/`
-4. **Token banao** (dashboard ke liye) → GitHub **Settings → Developer settings → Personal access tokens →
-   Fine-grained tokens → Generate new token**
-   - Repository access: **Only select repositories** → `study-vault`
-   - Permissions → Repository → **Contents: Read and write**
-   - Expiration: sabse lamba option
-5. **Dashboard setup** → `https://<username>.github.io/study-vault/admin/` kholo →
-   username, repo name, token aur naya password (10+ characters) daalo → *Save & continue*.
-   Agli baar se sirf password.
+## Admin dashboard (Google login)
 
-Token expire ho jaye ya password bhool jao → login page pe *"Run setup again"* → naya token + naya password.
+- **Super User:** `hemant.ktp8@gmail.com` — upload, delete, rename, ⭐ Featured, admins add/remove, 🔔 notifications
+- **Admin:** jinki Gmail Super User add kare — sirf upload. Har upload ki notification Super User ko.
+- Dashboard: `https://hcjaat.github.io/study-vault/admin/`
 
-## Dashboard se kya-kya hota hai
-- Upload: Semester → Subject → Type (Notes / PYQs / Practicals / Assignments / Syllabus), ek saath kai files
-- ⭐ Featured mark/unmark (homepage pe dikhta hai)
-- Rename, Delete
-- Har change 1–2 minute me website pe
+### Firebase setup (ek baar)
+1. console.firebase.google.com → **Add project** → naam `study-vault` → Analytics off → Create
+2. **Authentication → Get started → Sign-in method → Google → Enable** → Save
+3. **Authentication → Settings → Authorized domains → Add domain** → `hcjaat.github.io`
+4. **Firestore Database → Create database** → location `asia-south1 (Mumbai)` → **production mode**
+5. Firestore → **Rules** tab → `firestore.rules` file ka poora content paste → **Publish**
+6. ⚙️ **Project settings → Your apps → Web (</>)** → register → `firebaseConfig` values
+   `assets/js/firebase-config.js` me paste karo → push
+7. GitHub **fine-grained token**: github.com/settings/personal-access-tokens/new →
+   Repository access: *Only select* → `study-vault` → Permissions → **Contents: Read and write**
+8. `/admin/` kholo → **Sign in with Google** → token paste → **Admins** se dosto ki Gmail add karo
 
 ## Limits
 - Ek file max **95 MB** (GitHub limit 100 MB). Badi scanned PDFs pehle compress karo.
