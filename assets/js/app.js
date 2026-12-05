@@ -127,9 +127,9 @@
           <span class="file-meta mono">${esc(meta)}</span>
         </div>
         <div class="file-actions">
-          <a class="icon-btn" href="${url}" target="_blank" rel="noopener" title="View" aria-label="View ${esc(f.name)}" data-dl="${esc(f.name)}">${ICON.view}</a>
-          <a class="icon-btn" href="${url}" download="${esc(f.name)}" title="Download" aria-label="Download ${esc(f.name)}" data-dl="${esc(f.name)}">${ICON.dl}</a>
-          <a class="icon-btn wa-btn" href="${waLink(f, opts.sem, opts.subject)}" target="_blank" rel="noopener" title="Share on WhatsApp" aria-label="Share ${esc(f.name)} on WhatsApp">${ICON.wa}</a>
+          <a class="icon-btn" href="${url}" target="_blank" rel="noopener" data-tip="Just look. Don't panic." aria-label="View ${esc(f.name)}" data-dl="${esc(f.name)}">${ICON.view}</a>
+          <a class="icon-btn" href="${url}" download="${esc(f.name)}" data-tip="Downloading is easy. Reading it is the hard part." aria-label="Download ${esc(f.name)}" data-dl="${esc(f.name)}">${ICON.dl}</a>
+          <a class="icon-btn wa-btn" href="${waLink(f, opts.sem, opts.subject)}" target="_blank" rel="noopener" data-tip="Save a friend from drowning too." aria-label="Share ${esc(f.name)} on WhatsApp">${ICON.wa}</a>
         </div>
       </li>`;
   }
@@ -347,6 +347,60 @@
     })(t0);
   }
 
+  // ---------- late-night banner (12 AM – 5 AM, viewer's local time) ----------
+  function nightBanner() {
+    const now = new Date(), h = now.getHours();
+    if (h >= 5) return;
+    try { if (sessionStorage.getItem("sv-night-off")) return; } catch (_) {}
+    const nav = document.querySelector(".nav");
+    if (!nav) return;
+    const time = `${h % 12 || 12}:${pad(now.getMinutes())} AM`;
+    const bar = document.createElement("div");
+    bar.className = "night-bar";
+    bar.setAttribute("role", "status");
+    bar.innerHTML = `<span class="night-moon" aria-hidden="true">🌙</span>
+      <p><strong>Studying at ${time}? Respect 🫡</strong> <span>Grab some chai, we've got you.</span></p>
+      <button class="night-x" type="button" aria-label="Close">×</button>`;
+    nav.insertAdjacentElement("afterend", bar);
+    bar.querySelector(".night-x").addEventListener("click", () => {
+      bar.classList.add("out");
+      setTimeout(() => bar.remove(), 300);
+      try { sessionStorage.setItem("sv-night-off", "1"); } catch (_) {}
+    });
+  }
+
+  // ---------- funny tooltips on file buttons (mouse only) ----------
+  function tooltips() {
+    if (!window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const tip = document.createElement("div");
+    tip.className = "sv-tip";
+    tip.setAttribute("aria-hidden", "true");
+    document.body.appendChild(tip);
+    let cur = null;
+    const hide = () => { cur = null; tip.classList.remove("in"); };
+    const showFor = (el) => {
+      cur = el;
+      tip.textContent = el.dataset.tip;
+      tip.classList.remove("below");
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      let top = r.top - h - 10;
+      if (top < 8) { top = r.bottom + 10; tip.classList.add("below"); }
+      const left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+      tip.style.left = left + "px"; tip.style.top = top + "px";
+      tip.style.setProperty("--arrow", (r.left + r.width / 2 - left) + "px");
+      tip.classList.add("in");
+    };
+    document.addEventListener("mouseover", (e) => {
+      const el = e.target.closest && e.target.closest("[data-tip]");
+      if (el && el !== cur) showFor(el); else if (!el && cur) hide();
+    });
+    document.addEventListener("focusin", (e) => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el) showFor(el); });
+    document.addEventListener("focusout", hide);
+    addEventListener("scroll", hide, { passive: true });
+  }
+
   window.Vault = { CFG, TYPES, openPanic, TYPE_LABEL, TG_URL, loadData, countSem, pad, esc, slug, natural, fileRow, fmtDate, fmtSize, fileUrl, ICON };
+  nightBanner();
+  tooltips();
   initHome();
 })();
