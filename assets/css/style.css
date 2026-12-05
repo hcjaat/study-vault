@@ -247,6 +247,63 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); }
 .empty h3 { margin: 14px 0 6px; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
 .empty p { margin: 0; color: var(--muted); }
 
+/* ---------- neon robot mascot ---------- */
+.hero { position: relative; }
+.robot { pointer-events: none; user-select: none; width: 230px; }
+.rb-stage { perspective: 700px; animation: rb-float 4.6s ease-in-out infinite; }
+.rb-head { position: relative; z-index: 2; margin-bottom: -7%; transform-origin: 50% 85%; will-change: transform; }
+.rb-head svg, .rb-body svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rb-body { width: 100%; }
+.robot svg { filter: drop-shadow(0 0 16px rgba(0, 240, 255, .22)); }
+.rb-shell { stroke: var(--cyan); stroke-width: 2.5; }
+.rb-ear, .rb-neck { fill: #141b40; stroke: var(--violet); stroke-width: 2; }
+.rb-stroke { stroke: var(--cyan); stroke-width: 3; stroke-linecap: round; }
+.rb-tip { fill: var(--violet); filter: drop-shadow(0 0 8px var(--violet)); animation: rb-tip 1.6s ease-in-out infinite; transition: fill .2s; }
+.rb-visor { stroke: rgba(178, 107, 255, .55); stroke-width: 2; }
+.rb-eye { fill: var(--cyan); filter: drop-shadow(0 0 7px var(--cyan)); }
+.rb-eyes-open { transform-box: fill-box; transform-origin: center; transition: transform .1s ease-out, opacity .2s; }
+.rb-happy path, .rb-mouth { fill: none; stroke: var(--cyan); stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 6px var(--cyan)); }
+.rb-mouth { stroke-width: 3.5; transition: opacity .2s; }
+.rb-happy { opacity: 0; transition: opacity .2s; }
+.rb-o { fill: none; stroke: #ff4d6d; stroke-width: 3; opacity: 0; transition: opacity .2s; }
+.rb-core { fill: var(--violet); filter: drop-shadow(0 0 10px var(--violet)); animation: rb-core 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.rb-shadow {
+  width: 55%; height: 14px; margin: 10px auto 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 240, 255, .35), transparent);
+  animation: rb-shadow 4.6s ease-in-out infinite;
+}
+/* moods */
+.robot.blink .rb-eyes-open { transform: scaleY(.08); }
+.robot.happy .rb-eyes-open { opacity: 0; }
+.robot.happy .rb-happy { opacity: 1; }
+.robot.scared .rb-eyes-open { transform: scale(1.28); }
+.robot.scared .rb-eye { fill: #fff; }
+.robot.scared .rb-tip { fill: #ff4d6d; filter: drop-shadow(0 0 10px #ff4d6d); }
+.robot.scared .rb-mouth { opacity: 0; }
+.robot.scared .rb-o { opacity: 1; }
+.robot.scared .rb-stage { animation: rb-shake .14s linear infinite; }
+@keyframes rb-float { 50% { transform: translateY(-12px); } }
+@keyframes rb-shadow { 50% { transform: scaleX(.8); opacity: .6; } }
+@keyframes rb-tip { 50% { opacity: .35; } }
+@keyframes rb-core { 50% { transform: scale(.82); opacity: .75; } }
+@keyframes rb-shake { 25% { transform: translate(-3px, 1px) rotate(-1.5deg); } 75% { transform: translate(3px, -1px) rotate(1.5deg); } }
+/* real 3D version (robot3d.js, desktop only) replaces the SVG once loaded */
+.rb-3d { display: none; }
+.robot.is-3d .rb-stage { display: none; }
+.robot.is-3d .rb-3d { display: block; filter: drop-shadow(0 0 22px rgba(0, 240, 255, .18)); animation: rb-in .6s ease-out both; }
+@keyframes rb-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+/* desktop: sits on the right of the hero, beside the sub-text */
+@media (min-width: 1000px) {
+  .robot { position: absolute; right: 0; top: clamp(110px, 16vh, 170px); width: 250px; }
+}
+/* tablet / phone: small, floats beside the quip */
+@media (max-width: 999px) {
+  .robot { float: right; width: 96px; margin: -6px 0 6px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb-stage, .rb-shadow, .rb-tip, .rb-core, .robot.scared .rb-stage { animation: none; }
+}
+
 /* ---------- funny tooltips ---------- */
 .sv-tip {
   position: fixed; z-index: 200; left: 0; top: 0; max-width: 240px;
