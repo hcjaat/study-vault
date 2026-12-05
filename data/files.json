@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T07:05:14.511Z",
+  "updated": "2026-12-05T06:35:21.648Z",
   "semesters": {
     "1": {
       "syllabus": [
@@ -518,7 +518,15 @@
           ],
           "pyq": [],
           "practical": [],
-          "assignment": []
+          "assignment": [
+            {
+              "name": "EVS Assignment.pdf",
+              "path": "files/sem-5/Environmental Science/assignment/EVS Assignment.pdf",
+              "size": 176660,
+              "added": "2026-12-05T06:35:21.646Z",
+              "by": "amanduhan9717@gmail.com"
+            }
+          ]
         },
         "Data Visualisation Lab": {
           "notes": [],
