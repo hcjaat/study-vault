@@ -1,46 +1,109 @@
-# Study Vault — B.Tech CSE (AI & ML) Notes & PYQs
+<div align="center">
 
-DPG ITM Gurugram · MDU Rohtak — Sem 1, 3, 4, 5 ke Notes, PYQs, Practical files, Assignments aur Syllabus.
+<a href="https://hcjaat.github.io/study-vault/">
+  <img src="assets/img/og-image.jpg" alt="Study Vault: Notes, PYQs & Lab Files for the night before the exam" width="100%" />
+</a>
 
-## Folder structure
+<br />
 
-```
-index.html          → Homepage (Featured, Semesters, Recently added)
-semester.html       → Semester page (?sem=1 / 3 / 4 / 5)
-admin/              → Admin dashboard (sirf password se khulta hai)
-assets/js/config.js → Naam, college, Telegram, semesters — yahan badlo
-data/files.json     → Saari files ki list (dashboard khud update karta hai)
-files/sem-N/<Subject>/<notes|pyq|practical|assignment>/…
-files/sem-N/syllabus/…
-```
+### Notes · PYQs · Exam Guides · Lab Files
 
-## GitHub pe live karna (Step 4)
+**B.Tech CSE (AI & ML)** · DPG ITM Gurugram · MDU Rohtak
 
-1. **Repo banao** → github.com → New repository → naam jaise `study-vault` → **Public** → Create.
-2. **Files upload karo** → repo me "uploading an existing file" link →
-   is zip ko unzip karke folder ke **andar ka sab kuch** (index.html, semester.html, admin, assets, data, files …)
-   drag & drop karo → *Commit changes*.
-3. **Pages on karo** → repo ki **Settings → Pages** → Source: *Deploy from a branch* →
-   Branch: `main` / `(root)` → Save. 1–2 minute me site live:
-   `https://<username>.github.io/study-vault/`
-## Admin dashboard (Google login)
+<br />
 
-- **Super User:** `hemant.ktp8@gmail.com` — upload, delete, rename, ⭐ Featured, admins add/remove, 🔔 notifications
-- **Admin:** jinki Gmail Super User add kare — sirf upload. Har upload ki notification Super User ko.
-- Dashboard: `https://hcjaat.github.io/study-vault/admin/`
+<a href="https://hcjaat.github.io/study-vault/"><img src="https://img.shields.io/badge/🌐_Open_Study_Vault-00e5ff?style=for-the-badge&labelColor=0b0d17" alt="Open Study Vault" /></a>
+&nbsp;
+<a href="https://t.me/HemuChoudharyy"><img src="https://img.shields.io/badge/Telegram-Send_Notes-a855f7?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0b0d17" alt="Send notes on Telegram" /></a>
 
-### Firebase setup (ek baar)
-1. console.firebase.google.com → **Add project** → naam `study-vault` → Analytics off → Create
-2. **Authentication → Get started → Sign-in method → Google → Enable** → Save
-3. **Authentication → Settings → Authorized domains → Add domain** → `hcjaat.github.io`
-4. **Firestore Database → Create database** → location `asia-south1 (Mumbai)` → **production mode**
-5. Firestore → **Rules** tab → `firestore.rules` file ka poora content paste → **Publish**
-6. ⚙️ **Project settings → Your apps → Web (</>)** → register → `firebaseConfig` values
-   `assets/js/firebase-config.js` me paste karo → push
-7. GitHub **fine-grained token**: github.com/settings/personal-access-tokens/new →
-   Repository access: *Only select* → `study-vault` → Permissions → **Contents: Read and write**
-8. `/admin/` kholo → **Sign in with Google** → token paste → **Admins** se dosto ki Gmail add karo
+<br />
 
-## Limits
-- Ek file max **95 MB** (GitHub limit 100 MB). Badi scanned PDFs pehle compress karo.
-- Poora repo ~1 GB tak rakho.
+![Semesters](https://img.shields.io/badge/Semesters-1_·_3_·_4_·_5-22d3ee?style=flat-square&labelColor=0b0d17)
+![Files](https://img.shields.io/badge/Files-55%2B_PDFs-a855f7?style=flat-square&labelColor=0b0d17)
+![Price](https://img.shields.io/badge/Price-Free_Forever-34d399?style=flat-square&labelColor=0b0d17)
+
+</div>
+
+<br />
+
+> *"Syllabus lamba hai, raat chhoti. Chalo shuru karein."* 🌙
+
+<br />
+
+## 📚 What's Inside
+
+| | Semester | Material |
+|:-:|:--|:--|
+| ⚡ | **Sem 1** | Basic Electrical Engineering PYQs (2018–2025) · Syllabus |
+| 🧪 | **Sem 3** | Lab Files: AI (Python), DBMS, DSA (C), OOPS (C++), Python |
+| 🖥️ | **Sem 4** | Computer Networks · COA · DAA · Discrete Maths · Intro to ML · Operating Systems · UHV · Design Thinking Lab · Syllabus |
+| ⭐ | **Sem 5** | **Complete Exam Guides**: Software Engineering, Java, Neural Networks, Recommender Systems, Economics, EVS · SE PYQs · Practicals · Syllabus |
+
+<br />
+
+## ✨ Why Study Vault?
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### ⭐ Exam Guides
+Complete, exam-focused guides for every Sem 5 subject, pinned right on the homepage.
+
+</td>
+<td width="50%" valign="top">
+
+### 🚨 Panic Button
+Exam tomorrow? One tap shows only exam guides and PYQs. *Relax, ek raat kaafi hai.*
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 📲 View · Download · Share
+Open any PDF instantly, download it, or send it to your group on WhatsApp.
+
+</td>
+<td width="50%" valign="top">
+
+### 📱 Works Like an App
+Mobile-friendly, searchable, and installable on your home screen.
+
+</td>
+</tr>
+</table>
+
+<br />
+
+## 🤝 Contribute
+
+Have notes, PYQs or lab files for these semesters? Spotted a wrong file?
+**Send them on Telegram → [@HemuChoudharyy](https://t.me/HemuChoudharyy)**
+
+*What you give comes back 2×.* 😉
+
+<br />
+
+## ⚠️ Disclaimer
+
+Study Vault is an unofficial, student-run collection for educational use. It is not affiliated with DPG ITM or MDU Rohtak.
+All material belongs to its respective authors. Want something removed? Message on Telegram and it will be taken down.
+
+<br />
+
+<div align="center">
+
+### 💜 The Crew
+
+**Hemant** · the one who built it
+
+| 💻 Aman | 📈 Manish | 🕵️ Arnold | 😎 Arpit | 🛋️ Rishabh |
+|:-:|:-:|:-:|:-:|:-:|
+| Chief Tech Officer | Topper in Disguise | Secret Studier | Chill Mode: ON | Chill Mode: Also ON |
+
+<br />
+
+*For everyone who starts studying the night before the exam.* 🌙
+
+</div>
