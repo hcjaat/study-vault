@@ -130,7 +130,7 @@ async function boot() {
 
   // ---------- animate ----------
   const look = bot._look || { x: 0, y: 0 };
-  const sm = { x: 0, y: 0, blink: 1, scare: 0 };
+  const sm = { x: 0, y: 0, blink: 1, scare: 0, sleep: 0, wave: 0 };
   const clock = new THREE.Clock();
   let running = false;
 
@@ -144,8 +144,12 @@ async function boot() {
     const scared = bot.classList.contains("scared"), happy = bot.classList.contains("happy");
     sm.scare += ((scared ? 1 : 0) - sm.scare) * 0.25;
     sm.blink += ((bot.classList.contains("blink") ? 0.08 : 1) - sm.blink) * 0.5;
+    sm.sleep += ((bot.classList.contains("sleepy") ? 1 : 0) - sm.sleep) * 0.08;
+    sm.wave += ((bot.classList.contains("wave") ? 1 : 0) - sm.wave) * 0.15;
 
-    head.rotation.y = sm.x * 0.65; head.rotation.x = sm.y * 0.4;
+    head.rotation.y = sm.x * 0.65 * (1 - sm.sleep * 0.6);
+    head.rotation.x = sm.y * 0.4 + sm.sleep * (0.18 + (reduce ? 0 : Math.sin(t * 0.9) * 0.06)); // nodding off
+    head.rotation.z = reduce ? 0 : Math.sin(t * 0.6) * 0.05 * sm.sleep;
     body.rotation.y = sm.x * 0.25;
     face.position.x = sm.x * 0.04; face.position.y = -0.02 - sm.y * 0.04;
 
@@ -153,14 +157,17 @@ async function boot() {
     if (!reduce && sm.scare > 0.05) { robot.position.x = Math.sin(t * 70) * 0.04 * sm.scare; robot.rotation.z = Math.sin(t * 55) * 0.03 * sm.scare; }
     else { robot.position.x = 0; robot.rotation.z = 0; }
     arms.forEach((a, i) => { const s = i ? 1 : -1; a.rotation.z = s * (0.18 + (reduce ? 0 : Math.sin(t * 1.35 + i) * 0.06) + sm.scare * 0.6); });
+    // 👋 right arm up and waving
+    arms[1].rotation.z += sm.wave * (2.75 + (reduce ? 0 : Math.sin(t * 11) * 0.3));
 
     const es = 1 + sm.scare * 0.3;
-    eyes.forEach((e) => { e.visible = !happy; e.scale.set(es, es * sm.blink, es); });
+    const lid = 1 - sm.sleep * 0.7; // half-closed eyes when sleepy
+    eyes.forEach((e) => { e.visible = !happy; e.scale.set(es, es * Math.min(sm.blink, lid), es); });
     happyEyes.forEach((e) => (e.visible = happy));
     eyeMat.color.setHex(scared ? 0xffffff : CYAN); eyeMat.emissive.setHex(scared ? 0xbff9ff : CYAN);
     smile.visible = !scared; oh.visible = scared;
     tipMat.color.setHex(scared ? RED : VIOLET); tipMat.emissive.setHex(scared ? RED : VIOLET);
-    tipMat.emissiveIntensity = reduce ? 2.4 : 1.6 + Math.sin(t * 4) * 0.9;
+    tipMat.emissiveIntensity = (reduce ? 2.4 : 1.6 + Math.sin(t * 4) * 0.9) * (1 - sm.sleep * 0.75);
     coreMat.emissiveIntensity = reduce ? 2.4 : 2 + Math.sin(t * 2.6) * 0.7;
     ring.rotation.z = reduce ? 0 : t * 0.8;
 

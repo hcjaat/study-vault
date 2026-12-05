@@ -17,6 +17,7 @@
 <body>
   <div class="bg" aria-hidden="true">
     <div class="bg-grid"></div>
+    <div class="bg-horizon"></div>
     <div class="bg-orb orb-a"></div>
     <div class="bg-orb orb-b"></div>
     <div class="bg-noise"></div>
@@ -36,6 +37,60 @@
   <main>
     <section class="nf">
       <div>
+        <!-- neon robot mascot (assets/js/robot.js) -->
+        <div class="robot lost" id="robot" aria-hidden="true">
+          <div class="rb-q" aria-hidden="true">?</div>
+          <div class="rb-stage">
+            <div class="rb-head">
+              <svg viewBox="0 0 200 170">
+                <defs>
+                  <linearGradient id="rbShell" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#1c2550" />
+                    <stop offset="1" stop-color="#0b1030" />
+                  </linearGradient>
+                  <radialGradient id="rbVisor" cx=".5" cy=".35" r=".8">
+                    <stop offset="0" stop-color="#0d1438" />
+                    <stop offset="1" stop-color="#03050f" />
+                  </radialGradient>
+                </defs>
+                <line x1="100" y1="12" x2="100" y2="34" class="rb-stroke" />
+                <circle cx="100" cy="10" r="7" class="rb-tip" />
+                <rect x="6" y="74" width="18" height="40" rx="7" class="rb-ear" />
+                <rect x="176" y="74" width="18" height="40" rx="7" class="rb-ear" />
+                <rect x="20" y="32" width="160" height="128" rx="42" fill="url(#rbShell)" class="rb-shell" />
+                <ellipse cx="66" cy="50" rx="30" ry="7" transform="rotate(-12 66 50)" fill="#fff" opacity=".13" />
+                <g class="rb-visor-g">
+                  <rect x="38" y="62" width="124" height="74" rx="28" fill="url(#rbVisor)" class="rb-visor" />
+                  <g class="rb-eyes">
+                    <g class="rb-eyes-open">
+                      <rect x="66" y="80" width="22" height="30" rx="11" class="rb-eye" />
+                      <rect x="112" y="80" width="22" height="30" rx="11" class="rb-eye" />
+                      <circle cx="82" cy="88" r="3.5" fill="#fff" opacity=".85" />
+                      <circle cx="128" cy="88" r="3.5" fill="#fff" opacity=".85" />
+                    </g>
+                    <g class="rb-happy">
+                      <path d="M64 102 q13 -18 26 0" />
+                      <path d="M110 102 q13 -18 26 0" />
+                    </g>
+                    <path d="M90 122 q10 6 20 0" class="rb-mouth" />
+                    <ellipse cx="100" cy="123" rx="6" ry="7" class="rb-o" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="rb-body">
+              <svg viewBox="0 0 200 96">
+                <rect x="86" y="0" width="28" height="16" rx="4" class="rb-neck" />
+                <rect x="34" y="30" width="18" height="40" rx="9" class="rb-ear" />
+                <rect x="148" y="30" width="18" height="40" rx="9" class="rb-ear" />
+                <rect x="50" y="12" width="100" height="78" rx="28" fill="url(#rbShell)" class="rb-shell" />
+                <circle cx="100" cy="50" r="13" class="rb-core" />
+                <circle cx="100" cy="50" r="5" fill="#fff" opacity=".8" />
+              </svg>
+            </div>
+          </div>
+          <div class="rb-shadow"></div>
+        </div>
         <div class="nf-code">404</div>
         <h1>Ye page bhi tumhari attendance ki tarah short hai 😅</h1>
         <p>Jo dhoondh rahe the wo yahan nahi mila. Shayad link purana hai, ya file ka naam badal gaya. Chill — notes abhi bhi safe hain.</p>
@@ -59,5 +114,7 @@
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/robot.js"></script>
+  <script type="module" src="assets/js/robot3d.js"></script>
 </body>
 </html>

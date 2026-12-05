@@ -134,6 +134,37 @@
       </li>`;
   }
 
+  /** Featured exam guide as a 3D book. */
+  const BOOK_COLORS = ["#00f0ff", "#b26bff", "#ff4fd8", "#3dffa8", "#ffc94d"];
+  function bookCard(f, i) {
+    const url = fileUrl(f.path);
+    const title = f.subject && f.subject !== "Syllabus" ? f.subject : displayName(f.name);
+    let sub = displayName(f.name);
+    if (sub.toLowerCase().startsWith(title.toLowerCase())) sub = sub.slice(title.length).replace(/^[\s\-–—:]+/, "") || "Exam Guide";
+    const meta = [ext(f.name).toUpperCase(), fmtSize(f.size)].filter(Boolean).join(" · ");
+    return `
+      <li class="book" style="--c:${BOOK_COLORS[i % BOOK_COLORS.length]}">
+        <a class="book-3d" href="${url}" target="_blank" rel="noopener" data-dl="${esc(f.name)}" aria-label="Open ${esc(f.name)}">
+          <div class="book-inner">
+            <div class="book-back"></div>
+            <div class="book-spine"><span class="mono">SEM ${pad(f.sem)}</span></div>
+            <div class="book-pages"></div>
+            <div class="book-page" aria-hidden="true"><span class="mono">ch. 1</span><i></i><i></i><i></i><i></i><i class="short"></i><span class="book-page-note">Ek raat kaafi hai 🌙</span></div>
+            <div class="book-cover">
+              <div class="book-top"><span class="mono">SEM ${pad(f.sem)}</span><span class="book-star">${ICON.star}</span></div>
+              <span class="book-title">${esc(title)}</span>
+              <span class="book-sub mono">${esc(sub)}</span>
+              <span class="book-meta mono">${esc(meta)}</span>
+            </div>
+          </div>
+        </a>
+        <div class="book-actions">
+          <a class="icon-btn" href="${url}" download="${esc(f.name)}" data-tip="Downloading is easy. Reading it is the hard part." aria-label="Download ${esc(f.name)}" data-dl="${esc(f.name)}">${ICON.dl}</a>
+          <a class="icon-btn wa-btn" href="${waLink(f, f.sem, f.subject)}" target="_blank" rel="noopener" data-tip="Save a friend from drowning too." aria-label="Share ${esc(f.name)} on WhatsApp">${ICON.wa}</a>
+        </div>
+      </li>`;
+  }
+
   // ---------- "karma returns" popup on download / view ----------
   let karmaTimer, lastKarma = 0;
   function showKarma(name) {
@@ -232,7 +263,9 @@
     const fWrap = document.getElementById("featured");
     if (fWrap) {
       if (feat.length) {
-        document.getElementById("featured-list").innerHTML = feat.map((f) => fileRow(f, { kind: f.kind, sem: f.sem, subject: f.subject, showWhere: true })).join("");
+        const shelf = document.getElementById("featured-list");
+        shelf.className = "book-shelf";
+        shelf.innerHTML = feat.map(bookCard).join("");
         fWrap.hidden = false;
       }
     }
@@ -369,6 +402,31 @@
     });
   }
 
+  // ---------- 3D tilt on semester cards (mouse only) ----------
+  function tiltCards() {
+    const grid = document.getElementById("sem-grid");
+    if (!grid || !window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const MAX = 10; // degrees
+    grid.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".sem-card");
+      if (!card || e.pointerType !== "mouse") return;
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      card.classList.add("tilting");
+      card.style.setProperty("--ry", ((px - 0.5) * 2 * MAX).toFixed(2) + "deg");
+      card.style.setProperty("--rx", ((0.5 - py) * 2 * MAX).toFixed(2) + "deg");
+      card.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+      card.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+    });
+    grid.addEventListener("pointerout", (e) => {
+      const card = e.target.closest(".sem-card");
+      if (!card || card.contains(e.relatedTarget)) return;
+      card.classList.remove("tilting");
+      ["--rx", "--ry"].forEach((p) => card.style.removeProperty(p));
+    });
+  }
+
   // ---------- funny tooltips on file buttons (mouse only) ----------
   function tooltips() {
     if (!window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
@@ -402,5 +460,6 @@
   window.Vault = { CFG, TYPES, openPanic, TYPE_LABEL, TG_URL, loadData, countSem, pad, esc, slug, natural, fileRow, fmtDate, fmtSize, fileUrl, ICON };
   nightBanner();
   tooltips();
+  tiltCards();
   initHome();
 })();

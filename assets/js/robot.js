@@ -67,6 +67,82 @@
     b.addEventListener("click", () => bot.classList.remove("scared"));
   });
 
+  // 💬 click / tap the robot → it says a random quip from config.js
+  const quips = ((window.SITE_CONFIG || {}).quips || ["Padhai ka jugaad, ek hi jagah."]).slice();
+  bot.removeAttribute("aria-hidden");
+  bot.setAttribute("role", "button");
+  bot.setAttribute("tabindex", "0");
+  bot.setAttribute("aria-label", "Robot — tap for a line");
+  const bubble = document.createElement("div");
+  bubble.className = "rb-bubble";
+  bubble.setAttribute("aria-live", "polite");
+  bot.appendChild(bubble);
+  let lastQuip = -1, bubbleTimer, talkTimer;
+  function talk() {
+    if (bot.classList.contains("sleepy")) return wakeUp();
+    let i;
+    do { i = Math.floor(Math.random() * quips.length); } while (quips.length > 1 && i === lastQuip);
+    lastQuip = i;
+    say(quips[i], 3500);
+    bot.classList.add("happy");
+    clearTimeout(talkTimer);
+    talkTimer = setTimeout(() => bot.classList.remove("happy"), 900);
+  }
+  function say(text, ms) {
+    bubble.textContent = text;
+    bubble.classList.remove("in"); void bubble.offsetWidth; bubble.classList.add("in");
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(() => bubble.classList.remove("in"), ms);
+  }
+
+  // 😴 sleepy at night (12 AM – 5 AM, viewer's local time) — same window as the late-night banner
+  const zzz = document.createElement("div");
+  zzz.className = "rb-zzz";
+  zzz.setAttribute("aria-hidden", "true");
+  zzz.innerHTML = "<span>z</span><span>z</span><span>Z</span>";
+  bot.appendChild(zzz);
+  let wokeUntil = 0, wakeTimer;
+  const isNight = () => new Date().getHours() < 5;
+  function updateSleep() { bot.classList.toggle("sleepy", isNight() && Date.now() > wokeUntil); }
+  function wakeUp() {
+    wokeUntil = Date.now() + 5000;
+    bot.classList.remove("sleepy");
+    say("Huh? Main jaag raha tha! 😳", 3000);
+    clearTimeout(wakeTimer);
+    wakeTimer = setTimeout(updateSleep, 5000);
+  }
+  updateSleep();
+  setInterval(updateSleep, 60000);
+
+  // 👋 wave bye when you scroll down past the hero, welcome back when you return (once each per visit)
+  let saidBye = false, saidHi = false, waveTimer;
+  function wave(text) {
+    bot.classList.add("wave");
+    clearTimeout(waveTimer);
+    waveTimer = setTimeout(() => bot.classList.remove("wave"), 1800);
+    say(text, 2600);
+  }
+  addEventListener("scroll", () => {
+    if (bot.classList.contains("sleepy")) return;
+    const y = scrollY;
+    if (!saidBye && y > 140) { saidBye = true; wave("Bye! Padhai karke aana 👋"); }
+    else if (saidBye && !saidHi && y < 40) { saidHi = true; wave("Welcome back! 😄"); }
+  }, { passive: true });
+
+  // 🤔 404 page: the robot is lost — looks around quickly and asks where the page went
+  if (bot.classList.contains("lost")) {
+    setTimeout(() => say("Ye page kahan gaya? 🤔", 4000), 900);
+    setInterval(() => {
+      if (performance.now() - lastInput < 2000 || document.hidden) return;
+      tgt.x = (Math.random() < 0.5 ? -1 : 1) * (0.5 + Math.random() * 0.5);
+      tgt.y = (Math.random() - 0.6) * 0.6;
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, 1100);
+  }
+
+  bot.addEventListener("click", talk);
+  bot.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); talk(); } });
+
   // 🎓 happy when Topper mode fires (app.js adds a .topper-toast)
   let happyTimer;
   new MutationObserver((list) => {
