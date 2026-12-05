@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T07:02:39.880Z",
+  "updated": "2026-12-05T16:43:52.180Z",
   "semesters": {
     "1": {
       "syllabus": [
@@ -408,22 +408,10 @@
           ],
           "pyq": [
             {
-              "name": "SE PYQ - 2023.pdf",
-              "path": "files/sem-5/Software Engineering/pyq/SE PYQ - 2023.pdf",
-              "size": 985661,
-              "added": "2026-12-01T21:00:00Z"
-            },
-            {
-              "name": "SE PYQ - 2024.pdf",
-              "path": "files/sem-5/Software Engineering/pyq/SE PYQ - 2024.pdf",
-              "size": 1119202,
-              "added": "2026-12-01T21:00:00Z"
-            },
-            {
-              "name": "SE PYQ - 2025.pdf",
-              "path": "files/sem-5/Software Engineering/pyq/SE PYQ - 2025.pdf",
-              "size": 1438485,
-              "added": "2026-12-01T21:00:00Z"
+              "name": "Software Engineering PYQs - 2022 to 2025.pdf",
+              "path": "files/sem-5/Software Engineering/pyq/Software Engineering PYQs - 2022 to 2025.pdf",
+              "size": 4737378,
+              "added": "2026-12-05T16:43:52.180Z"
             }
           ],
           "practical": [],
@@ -439,7 +427,14 @@
               "featured": true
             }
           ],
-          "pyq": [],
+          "pyq": [
+            {
+              "name": "Programming in Java PYQs - 2023 to 2025.pdf",
+              "path": "files/sem-5/Programming in Java/pyq/Programming in Java PYQs - 2023 to 2025.pdf",
+              "size": 1273008,
+              "added": "2026-12-05T16:43:52.180Z"
+            }
+          ],
           "practical": [
             {
               "name": "Java Lab - Complete Practical File.pdf",
@@ -460,7 +455,14 @@
               "featured": true
             }
           ],
-          "pyq": [],
+          "pyq": [
+            {
+              "name": "Neural Networks PYQs - 2024.pdf",
+              "path": "files/sem-5/Neural Networks/pyq/Neural Networks PYQs - 2024.pdf",
+              "size": 3287984,
+              "added": "2026-12-05T16:43:52.180Z"
+            }
+          ],
           "practical": [
             {
               "name": "Neural Networks - Practical File.pdf",
@@ -481,7 +483,14 @@
               "featured": true
             }
           ],
-          "pyq": [],
+          "pyq": [
+            {
+              "name": "Recommender Systems PYQs - 2024 to 2025.pdf",
+              "path": "files/sem-5/Recommender Systems/pyq/Recommender Systems PYQs - 2024 to 2025.pdf",
+              "size": 4019990,
+              "added": "2026-12-05T16:43:52.180Z"
+            }
+          ],
           "practical": [
             {
               "name": "Recommender Systems - Practical File.pdf",
@@ -502,7 +511,14 @@
               "featured": true
             }
           ],
-          "pyq": [],
+          "pyq": [
+            {
+              "name": "Economics for Engineers PYQs - 2022 to 2025.pdf",
+              "path": "files/sem-5/Economics for Engineers/pyq/Economics for Engineers PYQs - 2022 to 2025.pdf",
+              "size": 1403371,
+              "added": "2026-12-05T16:43:52.180Z"
+            }
+          ],
           "practical": [],
           "assignment": []
         },
